@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "idx_stocks.schema.json",
+  "title": "IDX Stocks",
+  "description": "Metadata saham yang tercatat di Bursa Efek Indonesia (BEI/IDX).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "total",
+    "stocks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Jumlah record di `stocks`. Dipakai sebagai pemeriksaan integritas."
+    },
+    "stocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stock"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "stock": {
+      "type": "object",
+      "required": [
+        "code",
+        "name",
+        "exchange",
+        "currency",
+        "sector",
+        "status",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{1,10}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "short_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "isin": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$"
+        },
+        "exchange": {
+          "const": "IDX"
+        },
+        "currency": {
+          "const": "IDR"
+        },
+        "provider_symbols": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sector": {
+          "type": "object",
+          "required": [
+            "code",
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^IDX[A-Z]+$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sub_sector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "listing_board": {
+          "type": "string",
+          "minLength": 1
+        },
+        "listing_date": {
+          "$ref": "#/$defs/date"
+        },
+        "delisting_date": {
+          "$ref": "#/$defs/date"
+        },
+        "address": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "street": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "province": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          }
+        },
+        "emails": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          },
+          "uniqueItems": true,
+          "description": "Alamat email kontak perusahaan (mis. hubungan investor)."
+        },
+        "website": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]+$"
+          },
+          "uniqueItems": true
+        },
+        "catalog": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Label katalog dari sumber, apa adanya (campuran: sub-sektor, papan, indeks, fitur perdagangan, label ESG). Untuk keanggotaan indeks gunakan `indices`."
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "delisted"
+          ]
+        },
+        "verified_at": {
+          "$ref": "#/$defs/date",
+          "description": "Tanggal terakhir record dicocokkan dengan sumber resmi. Ada = terverifikasi; tidak ada = belum diverifikasi."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "retrieved_at": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          }
+        },
+        "updated_at": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "delisted"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "delisting_date"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

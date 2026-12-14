@@ -1,0 +1,332 @@
+{
+  "$schema": "../schemas/idx_stocks.schema.json",
+  "schema_version": 2,
+  "total": 5,
+  "stocks": [
+    {
+      "code": "BBCA",
+      "name": "PT Bank Central Asia Tbk",
+      "short_name": "Bank Central Asia",
+      "aliases": [
+        "BCA"
+      ],
+      "exchange": "IDX",
+      "currency": "IDR",
+      "provider_symbols": {
+        "yahoo": "BBCA.JK"
+      },
+      "sector": {
+        "code": "IDXFINANCE",
+        "name": "Keuangan"
+      },
+      "sub_sector": "Bank",
+      "listing_board": "Papan Utama",
+      "listing_date": "2000-05-31",
+      "address": {
+        "street": "Menara BCA, Grand Indonesia, Jl. M.H. Thamrin No. 1",
+        "city": "Jakarta Pusat",
+        "province": "DKI Jakarta",
+        "postal_code": "10310",
+        "country": "ID"
+      },
+      "emails": [
+        "investor_relations@bca.co.id"
+      ],
+      "website": "https://www.bca.co.id",
+      "indices": [
+        "IDXFINANCE",
+        "IDX80",
+        "MNC36",
+        "SRIKEHATI",
+        "KOMPAS100",
+        "BISNIS27",
+        "MBX",
+        "LQ45",
+        "IHSG"
+      ],
+      "catalog": [
+        "Bank",
+        "Day Trade",
+        "Papan Utama",
+        "TRADINGLIMIT",
+        "ECONOMIC30",
+        "PRIMBANK10",
+        "IDXLQ45LCL",
+        "I-GRADE",
+        "ESGQKEHATI",
+        "ESGSKEHATI",
+        "IDXFINANCE",
+        "IDX80",
+        "IDXESGL",
+        "IDXQ30",
+        "IDXG30",
+        "IDXHIDIV20",
+        "MNC36",
+        "Investor33",
+        "INFOBANK15",
+        "IDX30",
+        "SRI-KEHATI",
+        "KOMPAS100",
+        "BISNIS-27",
+        "MBX",
+        "LQ45",
+        "IHSG"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "code": "BBRI",
+      "name": "PT Bank Rakyat Indonesia (Persero) Tbk",
+      "short_name": "Bank Rakyat Indonesia",
+      "aliases": [
+        "BRI"
+      ],
+      "exchange": "IDX",
+      "currency": "IDR",
+      "provider_symbols": {
+        "yahoo": "BBRI.JK"
+      },
+      "sector": {
+        "code": "IDXFINANCE",
+        "name": "Keuangan"
+      },
+      "sub_sector": "Bank",
+      "listing_board": "Papan Utama",
+      "listing_date": "2003-11-10",
+      "address": {
+        "street": "Gedung BRI I Jl. Jenderal Sudirman Kav. 44-46",
+        "city": "Jakarta Pusat",
+        "province": "DKI Jakarta",
+        "postal_code": "10210",
+        "country": "ID"
+      },
+      "emails": [
+        "humas@bri.co.id",
+        "corsec@bri.co.id"
+      ],
+      "website": "https://www.bri.co.id",
+      "catalog": [
+        "Bank",
+        "Day Trade",
+        "Papan Utama",
+        "TRADINGLIMIT",
+        "ECONOMIC30",
+        "PRIMBANK10",
+        "IDXLQ45LCL",
+        "I-GRADE",
+        "ESGQKEHATI",
+        "ESGSKEHATI",
+        "IDXFINANCE",
+        "IDX80",
+        "IDXESGL",
+        "IDXQ30",
+        "IDXG30",
+        "IDXBUMN20",
+        "IDXHIDIV20",
+        "SMinfra18",
+        "MNC36",
+        "Investor33",
+        "INFOBANK15",
+        "IDX30",
+        "SRI-KEHATI",
+        "KOMPAS100",
+        "BISNIS-27",
+        "MBX",
+        "LQ45",
+        "IHSG"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "code": "BMRI",
+      "name": "PT Bank Mandiri (Persero) Tbk",
+      "short_name": "Bank Mandiri",
+      "aliases": [
+        "Mandiri"
+      ],
+      "exchange": "IDX",
+      "currency": "IDR",
+      "provider_symbols": {
+        "yahoo": "BMRI.JK"
+      },
+      "sector": {
+        "code": "IDXFINANCE",
+        "name": "Keuangan"
+      },
+      "sub_sector": "Bank",
+      "listing_board": "Papan Utama",
+      "listing_date": "2003-07-14",
+      "address": {
+        "street": "Menara Mandiri 1, Jl. Jend. Sudirman Kav. 54-55",
+        "city": "Jakarta Selatan",
+        "province": "DKI Jakarta",
+        "postal_code": "12190",
+        "country": "ID"
+      },
+      "emails": [
+        "cma@bankmandiri.co.id"
+      ],
+      "website": "https://www.bankmandiri.co.id",
+      "catalog": [
+        "Bank",
+        "Day Trade",
+        "Papan Utama",
+        "TRADINGLIMIT",
+        "IDXVESTA28",
+        "ECONOMIC30",
+        "PRIMBANK10",
+        "IDXLQ45LCL",
+        "I-GRADE",
+        "ESGQKEHATI",
+        "ESGSKEHATI",
+        "IDXFINANCE",
+        "IDX80",
+        "IDXESGL",
+        "IDXQ30",
+        "IDXG30",
+        "IDXBUMN20",
+        "IDXHIDIV20",
+        "SMinfra18",
+        "MNC36",
+        "Investor33",
+        "INFOBANK15",
+        "IDX30",
+        "SRI-KEHATI",
+        "KOMPAS100",
+        "BISNIS-27",
+        "MBX",
+        "LQ45",
+        "IHSG"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "code": "BBNI",
+      "name": "PT Bank Negara Indonesia (Persero) Tbk",
+      "short_name": "Bank Negara Indonesia",
+      "aliases": [
+        "BNI"
+      ],
+      "exchange": "IDX",
+      "currency": "IDR",
+      "provider_symbols": {
+        "yahoo": "BBNI.JK"
+      },
+      "sector": {
+        "code": "IDXFINANCE",
+        "name": "Keuangan"
+      },
+      "sub_sector": "Bank",
+      "listing_board": "Papan Utama",
+      "listing_date": "1996-09-25",
+      "address": {
+        "street": "Graha BNI Lantai 24 Jl. Jenderal Sudirman Kavling 1",
+        "city": "Jakarta Pusat",
+        "province": "DKI Jakarta",
+        "postal_code": "10220",
+        "country": "ID"
+      },
+      "emails": [
+        "Corporate.Secretary@bni.co.id"
+      ],
+      "website": "https://www.bni.co.id",
+      "catalog": [
+        "Bank",
+        "Day Trade",
+        "Papan Utama",
+        "TRADINGLIMIT",
+        "IDXVESTA28",
+        "ECONOMIC30",
+        "PRIMBANK10",
+        "IDXLQ45LCL",
+        "I-GRADE",
+        "ESGQKEHATI",
+        "ESGSKEHATI",
+        "IDXFINANCE",
+        "IDX80",
+        "IDXESGL",
+        "IDXQ30",
+        "IDXV30",
+        "IDXG30",
+        "IDXBUMN20",
+        "IDXHIDIV20",
+        "SMinfra18",
+        "MNC36",
+        "Investor33",
+        "INFOBANK15",
+        "IDX30",
+        "SRI-KEHATI",
+        "KOMPAS100",
+        "BISNIS-27",
+        "MBX",
+        "LQ45",
+        "IHSG"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "code": "ITMG",
+      "name": "PT Indo Tambangraya Megah Tbk",
+      "short_name": "Indo Tambangraya Megah",
+      "aliases": [
+        "ITM"
+      ],
+      "exchange": "IDX",
+      "currency": "IDR",
+      "provider_symbols": {
+        "yahoo": "ITMG.JK"
+      },
+      "sector": {
+        "code": "IDXENERGY",
+        "name": "Energi"
+      },
+      "sub_sector": "Minyak, Gas, dan Batubara",
+      "listing_board": "Utama",
+      "listing_date": "2007-12-18",
+      "address": {
+        "street": "Pondok Indah Office Tower III, 3rd Floor, Jl. Sultan Iskandar Muda Kavling V-TA, Jakarta Selatan 12310",
+        "city": "Jakarta Selatan",
+        "province": "DKI Jakarta",
+        "postal_code": "12310",
+        "country": "ID"
+      },
+      "emails": [],
+      "website": "https://www.itmg.co.id",
+      "catalog": [
+        "Batu Bara",
+        "Syariah",
+        "Day Trade",
+        "Papan Utama",
+        "DES",
+        "TRADINGLIMIT",
+        "IDXVESTA28",
+        "IDXSHAGROW",
+        "IDXSMC-COM",
+        "IDXSMC-LIQ",
+        "IDXENERGY",
+        "IDX80",
+        "IDXV30",
+        "IDXG30",
+        "IDXHIDIV20",
+        "MNC36",
+        "Investor33",
+        "ISSI",
+        "KOMPAS100",
+        "MBX",
+        "LQ45",
+        "IHSG"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    }
+  ]
+}
