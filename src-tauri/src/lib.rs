@@ -1,14 +1,25 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-#[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
-}
+//! Entry point aplikasi Tauri v2.
+//! Lokasi file: src-tauri/src/lib.rs  (main.rs cukup memanggil `orbit_finance_lib::run()`)
+
+mod db;
+
+#[cfg(test)]
+mod tests;
+
+use std::sync::Mutex;
+use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet])
+        .setup(|app| {
+            let db_path = app.path().app_data_dir()?.join("orbit_finance.db");
+            eprintln!("[db] database: {}", db_path.display());
+
+            let conn = db::open(&db_path)?;
+            app.manage(db::Db(Mutex::new(conn)));
+            Ok(())
+        })
         .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .expect("gagal menjalankan Orbit Finance");
 }
