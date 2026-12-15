@@ -15,7 +15,7 @@
       "type": "string"
     },
     "schema_version": {
-      "const": 2
+      "const": 3
     },
     "total": {
       "type": "integer",
@@ -156,14 +156,6 @@
           "format": "uri",
           "pattern": "^https?://"
         },
-        "indices": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[A-Z0-9]+$"
-          },
-          "uniqueItems": true
-        },
         "catalog": {
           "type": "array",
           "items": {
@@ -171,7 +163,7 @@
             "minLength": 1
           },
           "uniqueItems": true,
-          "description": "Label katalog dari sumber, apa adanya (campuran: sub-sektor, papan, indeks, fitur perdagangan, label ESG). Untuk keanggotaan indeks gunakan `indices`."
+          "description": "Label katalog dari sumber, apa adanya (campuran: sub-sektor, papan, indeks, fitur perdagangan). Ini SATU-SATUNYA sumber keanggotaan indeks: jenis tiap label didefinisikan di idx_catalog_tags.json. Label yang belum ada di file itu disimpan tetapi tidak dianggap indeks."
         },
         "status": {
           "enum": [

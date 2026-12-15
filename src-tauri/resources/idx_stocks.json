@@ -1,6 +1,6 @@
 {
   "$schema": "../schemas/idx_stocks.schema.json",
-  "schema_version": 2,
+  "schema_version": 3,
   "total": 5,
   "stocks": [
     {
@@ -33,17 +33,6 @@
         "investor_relations@bca.co.id"
       ],
       "website": "https://www.bca.co.id",
-      "indices": [
-        "IDXFINANCE",
-        "IDX80",
-        "MNC36",
-        "SRIKEHATI",
-        "KOMPAS100",
-        "BISNIS27",
-        "MBX",
-        "LQ45",
-        "IHSG"
-      ],
       "catalog": [
         "Bank",
         "Day Trade",

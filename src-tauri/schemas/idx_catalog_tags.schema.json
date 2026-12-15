@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "idx_catalog_tags.schema.json",
+  "title": "IDX catalog tags",
+  "description": "Klasifikasi label `catalog` pada idx_stocks.json: label mana yang indeks, sektor, papan, sub-sektor, atau fitur perdagangan.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tags"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tag",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Label persis seperti di sumber. Pencocokan tidak membedakan huruf besar/kecil."
+          },
+          "kind": {
+            "enum": [
+              "index",
+              "sector",
+              "board",
+              "sub_sector",
+              "feature",
+              "other"
+            ],
+            "description": "`index` = indeks pasar (dipakai untuk filter dan lencana indeks). Jenis lain tidak dianggap keanggotaan indeks. Ragu? pakai `other`."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nama tampilan; kosong = label itu sendiri."
+          },
+          "tanggal peluncuran": {
+            "type": "string",
+            "pattern": "^\\d{2}-\\d{2}-\\d{4}$",
+            "description": "Tanggal peluncuran indeks, papan, atau fitur perdagangan. Format: DD-MM-YYYY. Kosong = tidak diketahui."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Deskripsi panjang; kosong = tidak ada deskripsi."
+          }
+        }
+      }
+    }
+  }
+}

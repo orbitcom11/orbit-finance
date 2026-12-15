@@ -1,0 +1,334 @@
+{
+  "$schema": "../schemas/idx_catalog_tags.schema.json",
+  "schema_version": 2,
+  "tags": [
+    {
+        "tag": "IHSG",
+        "kind": "index",
+        "name": "Indeks Harga Saham Gabungan (IHSG)",
+        "tanggal peluncuran": "01-04-1983",
+        "description": "Indeks yang mengukur kinerja harga semua saham yang tercatat di Papan Utama dan Papan Pengembangan Bursa Efek Indonesia."
+    },
+    {
+        "tag": "IDX80",
+        "kind": "index",
+        "name": "Indeks IDX80",
+        "tanggal peluncuran": "01-02-2019",
+        "description": "Indeks yang mengukur kinerja harga dari 80 saham yang memiliki likuiditas tinggi dan kapitalisasi pasar besar serta didukung oleh fundamental perusahaan yang baik."
+    },
+    {
+        "tag": "LQ45",
+        "kind": "index",
+        "name": "Indeks LQ45",
+        "tanggal peluncuran": "01-02-1997",
+        "description": "Indeks yang mengukur kinerja harga dari 45 saham yang memiliki likuiditas tinggi dan kapitalisasi pasar besar serta didukung oleh fundamental perusahaan yang baik."
+    },
+    {
+        "tag": "IDX30",
+        "kind": "index",
+        "name": "Indeks IDX30",
+        "tanggal peluncuran": "23-04-2012",
+        "description": "Indeks yang mengukur kinerja harga dari 30 saham yang memiliki likuiditas tinggi dan kapitalisasi pasar besar serta didukung oleh fundamental perusahaan yang baik."
+    },
+    {
+        "tag": "IDXQ30",
+        "kind": "index",
+        "name": "Indeks Quality30 (IDXQ30)",
+        "tanggal peluncuran": "10-08-2020",
+        "description": "Indeks yang mengukur kinerja harga dari 30 saham yang secara historis perusahaan relatif memiliki profitabilitas tinggi, solvabilitas baik, dan pertumbuhan laba stabil dengan likuiditas transaksi serta kinerja keuangan yang baik."
+    },
+    {
+        "tag": "IDXV30",
+        "kind": "index",
+        "name": "Indeks Value30 (IDXV30)",
+        "tanggal peluncuran": "12-08-2019",
+        "description": "Indeks yang mengukur kinerja harga dari 30 saham yang memiliki valuasi harga yang rendah dengan likuiditas transaksi serta kinerja keuangan yang baik."
+    },
+    {
+        "tag": "IDXG30",
+        "kind": "index",
+        "name": "Indeks Growth30 (IDXG30)",
+        "tanggal peluncuran": "12-08-2019",
+        "description": "Indeks yang mengukur kinerja harga dari 30 saham yang memiliki tren harga relatif terhadap pertumbuhan laba bersih dan pendapatan dengan likuiditas transaksi serta kinerja keuangan yang baik."
+    },
+    {
+        "tag": "IDXESGL",
+        "kind": "index",
+        "name": "Indeks ESG Leaders (IDXESGL)",
+        "tanggal peluncuran": "14-12-2020",
+        "description": "Indeks yang mengukur kinerja harga dari saham-saham yang memiliki penilaian Environmental, Social, dan Governance (ESG) yang baik dan tidak terlibat pada kontroversi secara signifikan serta memiliki likuiditas transaksi serta kinerja keuangan yang baik. Penilaian ESG dan analisis kontroversi dilakukan oleh Sustainalytics."
+    },
+    {
+        "tag": "IDXLQ45LCL",
+        "kind": "index",
+        "name": "Indeks LQ45 Low Carbon Leaders (IDXLQ45LCL)",
+        "tanggal peluncuran": "11-11-2022",
+        "description": "Indeks yang bertujuan untuk mengurangi eksposur intensitas emisi karbon atas portofolio sebesar minimal 50% dibandingkan dengan Indeks LQ45 sebagai parent index, setelah melakukan penyesuaian bobot per sektor sesuai dengan carbon intensity dan mengecualikan perusahaan di industri batu bara sesuai dengan klasifikasi IDX-IC."
+    },
+    {
+        "tag": "IDXHIDIV20",
+        "kind": "index",
+        "name": "Indeks High Dividend 20 (IDXHIDIV20)",
+        "tanggal peluncuran": "17-05-2018",
+        "description": "Indeks yang mengukur kinerja harga dari 20 saham yang membagikan dividen tunai selama 3 tahun terakhir dan memiliki dividend yield yang tinggi."
+    },
+    {
+        "tag": "IDXBUMN20",
+        "kind": "index",
+        "name": "Indeks BUMN20 (IDXBUMN20)",
+        "tanggal peluncuran": "17-05-2018",
+        "description": "Indeks yang mengukur kinerja harga dari 20 saham perusahaan tercatat yang merupakan Badan Usaha Milik Negara (BUMN), Badan Usaha Milik Daerah (BUMD), dan afiliasinya."
+    },
+    {
+        "tag": "ISSI",
+        "kind": "index",
+        "name": "Indeks Saham Syariah Indonesia / Indonesia Sharia Stock Index (ISSI)",
+        "tanggal peluncuran": "12-05-2011",
+        "description": "Indeks yang mengukur kinerja harga seluruh saham di Papan Utama dan Papan Pengembangan yang dinyatakan sebagai saham syariah sesuai dengan Daftar Efek Syariah (DES) yang ditetapkan oleh Otoritas Jasa Keungan (OJK)."
+    },
+    {
+        "tag": "JII70",
+        "kind": "index",
+        "name": "Jakarta Islamic Index 70 (JII70)",
+        "tanggal peluncuran": "17-05-2018",
+        "description": "Indeks yang mengukur kinerja harga dari 70 saham syariah yang memiliki kinerja keuangan yang baik dan likuiditas transaksi yang tinggi."
+    },
+    {
+        "tag": "JII",
+        "kind": "index",
+        "name": "Jakarta Islamic Index (JII)",
+        "tanggal peluncuran": "03-07-2000",
+        "description": "Indeks yang mengukur kinerja harga dari 30 saham syariah yang memiliki kinerja keuangan yang baik dan likuiditas transaksi yang tinggi."
+    },
+    {
+        "tag": "IDXMESBUMN",
+        "kind": "index",
+        "name": "Indeks MES BUMN 17 (IDXMESBUMN)",
+        "tanggal peluncuran": "29-04-2021",
+        "description": "Indeks yang mengukur kinerja harga dari 17 saham syariah yang merupakan Badan Usaha Milik Negara (BUMN) dan afiliasinya yang memiliki likuiditas baik dan kapitalisasi pasar besar serta didukung oleh fundamental perusahaan yang baik. IDX-MES BUMN 17 merupakan kerja sama antara PT Bursa Efek Indonesia (BEI) dan Perkumpulan Masyarakat Ekonomi Syariah (MES)."
+    },
+    {
+        "tag": "IDXSHAGROW",
+        "kind": "index",
+        "name": "Indeks Sharia Growth (IDXSHAGROW)",
+        "tanggal peluncuran": "31-10-2022",
+        "description": "Indeks yang mengukur kinerja harga 30 saham syariah yang memiliki tren pertumbuhan laba bersih dan pendapatan relatif terhadap harga dengan likuiditas transaksi serta kinerja keuangan yang baik."
+    },
+    {
+        "tag": "IDXSMC-COM",
+        "kind": "index",
+        "name": "Indeks SMC Composite (IDXSMC-COM)",
+        "tanggal peluncuran": "21-12-2017",
+        "description": "Indeks yang mengukur kinerja harga dari saham-saham yang memiliki kapitalisasi pasar kecil dan menengah."
+    },
+    {
+        "tag": "IDXSMC-LIQ",
+        "kind": "index",
+        "name": "Indeks SMC Liquid (IDXSMC-LIQ)",
+        "tanggal peluncuran": "21-12-2017",
+        "description": "Indeks yang mengukur kinerja harga dari saham-saham dengan likuiditas tinggi yang memiliki kapitalisasi pasar kecil dan menengah."
+    },
+    {
+        "tag": "KOMPAS100",
+        "kind": "index",
+        "name": "Indkes Kompas (KOMPAS100)",
+        "tanggal peluncuran": "13-07-2007",
+        "description": "Indeks yang mengukur kinerja harga dari 100 saham yang memiliki likuiditas yang baik dan kapitalisasi pasar yang besar. Indeks KOMPAS100 diluncurkan dan dikelola berkerja sama dengan perusahaan media Kompas Gramedia Group (penerbit surat kabar harian Kompas)."
+    },
+    {
+        "tag": "BISNIS-27",
+        "kind": "index",
+        "name": "Indeks Bisnis (BISNIS-27)",
+        "tanggal peluncuran": "27-01-2009",
+        "description": "Indeks yang mengukur kinerja harga dari 27 saham yang dipilih oleh Komite Indeks Bisnis Indonesia. Indeks BISNIS-27 diluncurkan dan dikelola berkerja sama dengan perusahaan media PT Jurnalindo Aksara Grafika (penerbit surat kabar harian Bisnis Indonesia)."
+    },
+    {
+        "tag": "MNC36",
+        "kind": "index",
+        "name": "Indeks MNC (MNC36)",
+        "tanggal peluncuran": "28-08-2013",
+        "description": "Indeks yang mengukur kinerja harga dari 36 saham yang memiliki kinerja positif yang dipilih berdasarkan kapitalisasi pasar, likuiditas transaksi, dan fundametal serta rasio keuangan. Indeks MNC36 diluncurkan dan dikelola berkerja sama dengan perusahaan media Media Nusantara Citra (MNC) Group."
+    },
+    {
+        "tag": "Investor33",
+        "kind": "index",
+        "name": "Indeks Investor33 (Investor33)",
+        "tanggal peluncuran": "21-03-2014",
+        "description": "Indeks yang mengukur kinerja harga dari 33 saham yang dipilih dari 100 (seratus) Perusahaan Tercatat terbaik versi Majalah Investor yang dipilih berdasarkan kapitalisasi pasar, likuiditas transaksi dan fundamental serta rasio keuangan. Indeks Investor33 diluncurkan dan dikelola berkerja sama dengan perusahaan media PT Media Investor Indonesia (penerbit Majalah Investor)."
+    },
+    {
+        "tag": "INFOBANK15",
+        "kind": "index",
+        "name": "Indeks InfoBank15 (INFOBANK15)",
+        "tanggal peluncuran": "07-11-2012",
+        "description": "Indeks yang mengukur kinerja harga dari 15 saham perbankan yang memiliki faktor fundamental yang baik dan likuiditas perdagangan yang tinggi. Indeks infobank15 diluncurkan dan dikelola berkerja sama dengan perusahaan media PT Info Artha Pratama (penerbit Majalah Infobank)."
+    },
+    {
+        "tag": "SMINFRA18",
+        "kind": "index",
+        "name": "Indeks SMinfra18 (SMINFRA18)",
+        "tanggal peluncuran": "31-01-2013",
+        "description": "Indeks yang mengukur kinerja harga dari 18 saham yang konstituennya dipilih dari sektor­sektor infrastruktur, penunjang infrastruktur, dan pembiayaan infrastruktur (dari sektor perbankan) yang dipilih berdasarkan kriteria tertentu. Indeks SMinfra18 diluncurkan dan dikelola berkerja sama dengan PT Sarana Multi Infrastruktur (Persero) (SMI)."
+    },
+    {
+        "tag": "SRI-KEHATI",
+        "kind": "index",
+        "name": "Indeks SRI-KEHATI (SRI-KEHATI)",
+        "tanggal peluncuran": "08-06-2009",
+        "description": "Indeks yang mengukur kinerja harga saham dari 25 perusahaan tercatat yang memiliki kinerja yang baik dalam mendorong usaha-usaha berkelanjutan, serta memiliki kesadaran terhadap lingkungan hidup, sosial, dan tata kelola perusahaan yang baik atau disebut Sustainable and Responsible Investment (SRI). Indeks SRI-KEHATI diluncurkan dan dikelola berkerja sama dengan Yayasan Keanekaragaman Hayati Indonesia (Yayasan KEHATI)."
+    },
+    {
+        "tag": "ESGSKEHATI",
+        "kind": "index",
+        "name": "ESG Sector Leaders IDX KEHATI (ESGSKEHATI)",
+        "tanggal peluncuran": "20-12-2021",
+        "description": "Indeks yang berisikan saham-saham dengan hasil penilaian kinerja ESG di atas rata-rata sektornya serta memiliki likuiditas yang baik. Klasifikasi industri mengacu kepada IDX Industrial Classification (IDX-IC). ESG Sector Leaders IDX KEHATI diluncurkan dan dikelola berkerja sama dengan Yayasan Keanekaragaman Hayati Indonesia (Yayasan KEHATI)."
+    },
+    {
+        "tag": "ESGQKEHATI",
+        "kind": "index",
+        "name": "ESG Quality 45 IDX KEHATI (ESGQKEHATI)",
+        "tanggal peluncuran": "20-12-2021",
+        "description": "Indeks yang berisikan 45 saham terbaik dari hasil penilaian kinerja ESG dan kualitas keuangan perusahaan serta memiliki likuiditas yang baik. ESG Quality 45 IDX KEHATI diluncurkan dan dikelola berkerja sama dengan Yayasan Keanekaragaman Hayati Indonesia (Yayasan KEHATI)."
+    },
+    {
+        "tag": "I-GRADE",
+        "kind": "index",
+        "name": "Indeks PEFINDO i-Grade (I-GRADE)",
+        "tanggal peluncuran": "21-12-2017",
+        "description": "Indeks yang mengukur kinerja harga dari 30 saham perusahaan tercatat yang memiliki peringkat investment grade dari PEFINDO (idAAA hingga idBBB-) yang berkapitalisasi pasar paling besar. Indeks PEFINDO i-Grade diluncurkan dan dikelola berkerja sama dengan perusahaan pemeringkat PT Pemeringkat Efek Indonesia (PEFINDO)."
+    },
+    {
+        "tag": "PRIMBANK10",
+        "kind": "index",
+        "name": "IDX-PEFINDO Prime Bank (PRIMBANK10)",
+        "tanggal peluncuran": "04-10-2023",
+        "description": "Indeks yang mengukur kinerja harga dari 10 saham perbankan yang memiliki peringkat investment grade dengan likuiditas transaksi serta kinerja keuangan yang baik. Indeks IDX-PEFINDO Prime Bank diluncurkan dan dikelola bekerja sama dengan perusahaan pemeringkat PT Pemeringkat Efek Indonesia (PEFINDO)."
+    },
+    {
+        "tag": "ECONOMIC30",
+        "kind": "index",
+        "name": "IDX Cyclical Economy 30 (ECONOMIC30)",
+        "tanggal peluncuran": "13-07-2024",
+        "description": "Indeks yang mengukur kinerja harga dari 30 saham cyclical berdasarkan subsektor dari IDX Industrial Classification (IDXIC) yang memiliki likuiditas tinggi dan kapitalisasi pasar besar serta didukung oleh fundamental perusahaan yang baik."
+    },
+    {
+        "tag": "IDXVESTA28",
+        "kind": "index",
+        "name": "IDX-Infovesta Multi-Factor 28",
+        "tanggal peluncuran": "02-09-2024",
+        "description": "Indeks yang mengukur kinerja harga dari 28 saham yang relatif memiliki profitabilitas tinggi, valuasi harga dan volatilitas yang rendah dengan likuiditas transaksi serta kinerja keuangan yang baik. Indeks IDX-Infovesta Multi-Factor 28 diluncurkan dan dikelola melalui kerja sama dengan PT Infovesta Utama (Infovesta)."
+    },
+    {
+        "tag": "IDXCMDTY20",
+        "kind": "index",
+        "name": "IDX Commodity 20 (IDXCMDTY20)",
+        "tanggal peluncuran": "30-10-2026",
+        "description": "Indeks yang mengukur kinerja harga dari 20 saham penghasil komoditas dan perusahaan pendukung komoditas berdasarkan klasifikasi sub-industri IDX Industrial Classification (IDXIC) dengan kapitalisasi pasar dan likuiditas tinggi."
+    },
+    {
+        "tag": "MBX",
+        "kind": "index",
+        "name": "Indeks Papan Utama (Main Board Index)",
+        "description": "Kode ticker indeks saham yang menghitung pergerakan harga gabungan."
+    },
+    {
+        "tag": "Papan Utama",
+        "kind": "board",
+        "name": "Indeks Papan Utama",
+        "description": "Indeks yang mengukur kinerja harga seluruh saham tercatat di Papan Utama Bursa Efek Indonesia."
+    },
+    {
+        "tag": "Papan Pengembangan",
+        "kind": "board",
+        "name": "Indeks Papan Pengembangan",
+        "description": "Indeks yang mengukur kinerja harga seluruh saham tercatat di Papan Pengembangan Bursa Efek Indonesia."
+    },
+    {
+        "tag": "Papan Akselerasi",
+        "kind": "board",
+        "name": "Indeks Papan Akselerasi",
+        "description": "Indeks yang mengukur kinerja harga seluruh saham tercatat di Papan Akselerasi Bursa Efek Indonesia."
+    },
+    {
+        "tag": "IDXENERGY",
+        "kind": "sector",
+        "name": "Indeks Sektor Energy"
+    },
+    {
+        "tag": "IDXBASIC",
+        "kind": "sector",
+        "name": "Indeks Sektor Barang Baku"
+    },
+    {
+        "tag": "IDXINDUST",
+        "kind": "sector",
+        "name": "Indeks Sektor Perindustrian"
+    },
+    {
+        "tag": "IDXNONCYC",
+        "kind": "sector",
+        "name": "Indeks Sektor Barang Konsumen Primer"
+    },
+    {
+        "tag": "IDXCYCLIC",
+        "kind": "sector",
+        "name": "Indeks Sektor Barang Konsumen Non-Primer"
+    },
+    {
+        "tag": "IDXHEALTH",
+        "kind": "sector",
+        "name": "Indeks Sektor Kesehatan"
+    },
+    {
+        "tag": "IDXFINANCE",
+        "kind": "sector",
+        "name": "Indeks Sektor Keuangan"
+    },
+    {
+        "tag": "IDXPROPERT",
+        "kind": "sector",
+        "name": "Indeks Sektor Properti & Real Estat"
+    },
+    {
+        "tag": "IDXTECHNO",
+        "kind": "sector",
+        "name": "Indeks Sektor Teknologi"
+    },
+    {
+        "tag": "IDXINFRA",
+        "kind": "sector",
+        "name": "Indeks Sektor Infrastruktur"
+    },
+    {
+        "tag": "IDXTRANS",
+        "kind": "sector",
+        "name": "Indeks Sektor Transportasi & Logistik"
+    },
+    {
+        "tag": "Bank",
+        "kind": "sub_sector"
+    },
+    {
+      "tag": "Batu Bara",
+      "kind": "sub_sector"
+    },
+    {
+        "tag": "Day Trade",
+        "kind": "feature"
+    },
+    {
+        "tag": "DES",
+        "kind": "feature",
+        "name": "Daftar Efek Syariah"
+    },
+     {
+      "tag": "Syariah",
+      "kind": "feature"
+    },
+    {
+        "tag": "TRADINGLIMIT",
+        "kind": "other"
+    }
+  ]
+}

@@ -1,9 +1,8 @@
 -- ============================================================
--- Migrasi 003: model verifikasi tunggal (verified_at), emails, catalog
+-- Migrasi 003: emails, catalog
 -- Lokasi file: src-tauri/migrations/003_verified_at_emails_catalog.sql
 --
--- Format data v2: field boolean `verified` dihapus. Sebuah saham dianggap
--- terverifikasi jika dan hanya jika `verified_at` berisi tanggal.
+-- Format data v2: menambahkan kolom emailsdan catalog di table stock_profiles
 -- ============================================================
 
 -- 1. Kontak perusahaan dan label katalog dari sumber, disimpan sebagai array JSON.
