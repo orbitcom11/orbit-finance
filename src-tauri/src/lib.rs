@@ -1,7 +1,7 @@
 //! Entry point aplikasi Tauri v2.
 //! Lokasi file: src-tauri/src/lib.rs  (main.rs cukup memanggil `orbit_finance_lib::run()`)
-
 mod db;
+mod core;
 
 #[cfg(test)]
 mod tests;
