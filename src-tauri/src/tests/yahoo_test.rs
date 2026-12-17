@@ -1,5 +1,5 @@
 // test untuk file yahoo.rs -> src-tauri/src/providers/yahoo.rs
-use crate::core::error::ProviderError;
+use crate::core::ProviderError;
 use crate::providers::{
     parse_chart,
     bars_from,

@@ -1,7 +1,7 @@
 // test untuk module importer -> src-tauri/src/importer
 use rusqlite::Connection;
 
-use crate::core::error::AppError;
+use crate::core::AppError;
 use crate::importer::{
     import_catalog_tags_str,
     import_idx_stocks_str,
