@@ -3,6 +3,8 @@
 mod db;
 mod core;
 mod importer;
+mod models;
+mod commands;
 
 #[cfg(test)]
 mod tests;
@@ -33,6 +35,10 @@ pub fn run() {
 
             Ok(())
         })
+        .invoke_handler(tauri::generate_handler![
+            commands::stocks::list_stocks,
+            commands::stocks::list_filters,
+        ])
         .run(tauri::generate_context!())
         .expect("gagal menjalankan Orbit Finance");
 }

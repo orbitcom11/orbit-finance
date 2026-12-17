@@ -11,6 +11,7 @@ use serde::{
 // AppError -> Jika operasinya gagal, maka seluruh impor akan dibatalkan dan pesannya akan diteruskan ke frontend UI
 #[derive(Debug)]
 pub enum AppError{
+    Lock(String), // Mutex state beracun (thread lain panik saat memegang kunci).
     Window(String), // Gagal membuat atau mengelola window (jendela).
     Storage(String), // Gagal membaca atau menulis penyimpanan di disk.
     Json(String), // File JSON tidak valid
@@ -22,6 +23,7 @@ pub enum AppError{
 impl Display for AppError {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         match self {
+            Self::Lock(message) => write!(f, "Gagal mengunci state: {message}"),
             Self::Window(message) => write!(f, "Gagal mengelola jendela: {message}"),
             Self::Storage(message) => write!(f, "Gagal mengakses penyimpanan: {message}"),
             Self::Json(message) => write!(f, "JSON tidak valid: {message}"),
