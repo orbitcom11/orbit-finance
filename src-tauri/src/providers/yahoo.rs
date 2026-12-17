@@ -34,7 +34,7 @@ use super::{
     SplitEvent,
 };
 
-use crate::core::error::ProviderError;
+use crate::core::ProviderError;
 
 const DEFAULT_BASE_URL: &str = "https://query1.finance.yahoo.com";
 const USER_AGENT: &str = "OrbitFinance/0.1";

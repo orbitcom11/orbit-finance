@@ -9,7 +9,7 @@ use std::{
 use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};
 
-use crate::core::error::{
+use crate::core::{
     invalid,
     AppError,
     RecordError,

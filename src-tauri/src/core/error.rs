@@ -70,7 +70,7 @@ impl From<rusqlite::Error> for AppError {
 
 // RecordError -> hanya terdapat satu record yang bermasalah, jadi record yang bermasalah tersebut akan dilewati dan impor akan tetap dilanjutkan.
 #[derive(Debug)]
-pub(crate) enum RecordError {
+pub enum RecordError {
     Invalid(String),
     Db(rusqlite::Error),
 }
@@ -92,7 +92,7 @@ impl From<rusqlite::Error> for RecordError {
     }
 }
 
-pub(crate) fn invalid(message: impl Into<String>) -> RecordError {
+pub fn invalid(message: impl Into<String>) -> RecordError {
     RecordError::Invalid(message.into())
 }
 

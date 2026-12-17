@@ -14,7 +14,10 @@ use crate::models::{
     FilterOption,
     StockFilters
 };
-use crate::{core::error::AppError, db::Db};
+use crate::{
+    core::AppError, 
+    db::Db,
+};
 
 // ---------------------------------------------------------------
 // Command
@@ -211,8 +214,7 @@ fn non_empty(s: Option<&str>) -> Option<String> {
 }
 
 /// Ubah input pengguna menjadi query FTS5 yang aman.
-/// Hanya huruf/angka yang dipertahankan, tiap kata dibungkus tanda kutip dan
-/// diberi prefix match: "bank cen" -> "\"bank\"* \"cen\"*".
+/// Hanya huruf/angka yang dipertahankan, tiap kata dibungkus tanda kutip dan diberi prefix match: "bank cen" -> "\"bank\"* \"cen\"*".
 pub fn fts_query(input: &str) -> Option<String> {
     let tokens: Vec<String> = input
         .split_whitespace()
