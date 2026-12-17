@@ -36,11 +36,15 @@ Choose your UI flavor | TypeScript
 pnpm add tailwindcss @tailwindcss/vite \
 pnpm add lucide-react \
 pnpm add react-router-dom \
+pnpm add @tanstack/react-query
 
 cd src-tauri, 
-cargo add rusqlite --features bundled
-cargo add serde --features derive
-cargo add serde_json thiserror
+cargo add rusqlite --features bundled \
+cargo add serde --features derive \
+cargo add serde_json thiserror \
+cargo add reqwest --features json \
+cargo add async-trait futures chrono \
+cargo add --dev tokio --features macros,rt-multi-thread,time 
 
 ## Menjalankan Tauri App
 pnpm tauri dev
@@ -49,4 +53,4 @@ pnpm tauri dev
 pnpm tauri build
 
 ## Merubah icon
-pnpm tauri icon public/orbit_desk.png --fit contain
+pnpm tauri icon public/orbit_finance.png --fit contain
