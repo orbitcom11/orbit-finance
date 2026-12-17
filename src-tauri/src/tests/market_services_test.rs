@@ -3,18 +3,6 @@
 // ---------------------------------------------------------------
 // Test (dengan menggunakan provider palsu, tanpa jaringan)
 // ---------------------------------------------------------------
-use crate::importer::import_idx_stocks_str;
-use crate::providers::{
-    MarketDataProvider,
-    Quote,
-    History,
-    HistoryRange,
-    Providers,
-    Bar, 
-    Capabilities, 
-    DividendEvent, 
-    SplitEvent,
-};
 use async_trait::async_trait;
 use chrono::{
     NaiveDate, 
@@ -32,11 +20,25 @@ use std::sync::{
 
 use crate::core::ProviderError;
 use crate::db::Db;
+use crate::models::{
+    HistoryReport,
+    Capabilities,
+};
+use crate::importer::import_idx_stocks_str;
+use crate::providers::{
+    MarketDataProvider,
+    Quote,
+    History,
+    HistoryRange,
+    Providers,
+    Bar,
+    DividendEvent, 
+    SplitEvent,
+};
 use crate::services::{
     refresh_quotes,
     sync_history,
     read_history,
-    HistoryReport,
 };
 
 const DATA: &str = r#"{ "schema_version": 3, "stocks": [

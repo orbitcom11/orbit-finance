@@ -20,25 +20,9 @@ use std::sync::Arc;
 
 use async_trait::async_trait;
 use chrono::{DateTime, NaiveDate, Utc};
-use serde::Serialize;
 
 use crate::core::error::ProviderError;
-
-// ---------------------------------------------------------------
-// Kemampuan provider
-// ---------------------------------------------------------------
-
-/// Apa saja yang bisa disediakan sebuah provider. 
-/// UI hanya menampilkan panel untuk data yang benar-benar tersedia.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Capabilities {
-    pub quotes: bool,
-    pub history: bool,
-    pub corporate_actions: bool,
-    pub foreign_flow: bool,
-    pub order_book: bool,
-}
+use crate::models::Capabilities;
 
 // ---------------------------------------------------------------
 // Tipe data hasil provider (tidak bergantung pada format provider mana pun)

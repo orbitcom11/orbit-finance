@@ -16,10 +16,15 @@ use rusqlite::{
     params, 
     Connection,
 };
-use serde::Serialize;
 
 use crate::db::Db;
 use crate::core::ProviderError;
+use crate::models::{
+    RefreshReport,
+    HistoryReport,
+    BarRow,
+    FailedItem,
+};
 use crate::providers::{
     History, 
     HistoryRange, 
@@ -35,34 +40,6 @@ const MAX_ASSETS_PER_CALL: usize = 200; /// Batas jumlah aset per panggilan, unt
 // ---------------------------------------------------------------
 // Laporan
 // ---------------------------------------------------------------
-#[derive(Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct RefreshReport {
-    pub updated: usize,
-    pub skipped_fresh: usize,
-    pub no_provider: usize,
-    pub failed: Vec<FailedItem>,
-    pub rate_limited: bool,
-}
-
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct FailedItem {
-    pub asset_id: i64,
-    pub symbol: String,
-    pub reason: String,
-}
-
-#[derive(Debug, Default, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct HistoryReport {
-    pub bars: usize,
-    pub dividends: usize,
-    pub splits: usize,
-    pub first_date: Option<String>,
-    pub last_date: Option<String>,
-}
-
 struct Target {
     asset_id: i64,
     symbol: String,
@@ -330,18 +307,7 @@ fn plain(v: f64) -> String {
 // ---------------------------------------------------------------
 // Membaca riwayat yang sudah tersimpan
 // ---------------------------------------------------------------
-#[derive(Debug, Serialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
-pub struct BarRow {
-    pub date: String,
-    pub open: Option<f64>,
-    pub high: Option<f64>,
-    pub low: Option<f64>,
-    pub close: f64,
-    pub adj_close: Option<f64>,
-    pub volume: Option<f64>,
-}
-
+//
 /// `limit` bar terbaru, dikembalikan berurutan dari lama ke baru (siap digambar).
 pub fn read_history(conn: &Connection, asset_id: i64, limit: u32) -> rusqlite::Result<Vec<BarRow>> {
     let mut stmt = conn.prepare(

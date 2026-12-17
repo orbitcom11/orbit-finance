@@ -1,15 +1,19 @@
 //! Command Tauri untuk harga pasar.
 //! Lokasi file: src-tauri/src/commands/market.rs
-use serde::Serialize;
 use tauri::State;
 
 use crate::db::Db;
-use crate::providers::{
-    Capabilities, 
+use crate::models::{
+    RefreshReport,
+    HistoryReport,
+    BarRow,
+    ProviderInfo,
+};
+use crate::providers::{ 
     HistoryRange, 
     Providers
 };
-use crate::services::market::{self, BarRow, HistoryReport, RefreshReport};
+use crate::services::market::self;
 
 /// Perbarui kuotasi untuk aset-aset tertentu (biasanya yang sedang terlihat di layar).
 /// Kuotasi yang diambil kurang dari 60 detik lalu dilewati kecuali `force` = true.
@@ -47,14 +51,6 @@ pub fn get_history(
     let conn = db.0.lock().map_err(|e| e.to_string())?;
     market::read_history(&conn, asset_id, limit.unwrap_or(365).clamp(1, 5000))
         .map_err(|e| e.to_string())
-}
-
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ProviderInfo {
-    pub id: &'static str,
-    pub name: &'static str,
-    pub capabilities: Capabilities,
 }
 
 /// Daftar provider yang aktif beserta kemampuannya (untuk menentukan panel apa yang tampil di UI).
