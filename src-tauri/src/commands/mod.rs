@@ -1,4 +1,5 @@
 pub mod stocks;
+pub mod market;
 
 pub use stocks::{
     query_stocks,

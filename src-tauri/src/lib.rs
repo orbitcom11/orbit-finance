@@ -6,6 +6,7 @@ mod importer;
 mod models;
 mod commands;
 mod providers;
+mod services;
 
 #[cfg(test)]
 mod tests;
@@ -45,6 +46,10 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::stocks::list_stocks,
             commands::stocks::list_filters,
+            commands::market::refresh_quotes,
+            commands::market::sync_history,
+            commands::market::get_history,
+            commands::market::list_providers,
         ])
         .run(tauri::generate_context!())
         .expect("gagal menjalankan Orbit Finance");
