@@ -5,11 +5,12 @@ mod core;
 mod importer;
 mod models;
 mod commands;
+mod providers;
 
 #[cfg(test)]
 mod tests;
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use rusqlite::Connection;
 use tauri::Manager;
 
@@ -33,6 +34,12 @@ pub fn run() {
             
             app.manage(db::Db(Mutex::new(conn)));
 
+            // Urutan = prioritas provider. 
+            // Menambah sumber data baru cukup menambah satu baris di sini.
+            app.manage(providers::Providers::new(vec![Arc::new(
+                providers::YahooProvider::new(),
+            )]));
+            
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

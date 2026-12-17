@@ -18,6 +18,7 @@ pub enum AppError{
     Database(String), // Gagal dalam menjalankan query atau transaksi SQLite
     UnsupportedVersion(u32), // Versi dari skema file JSON tidak di dukung
     InvalidReference(String), // File referensi dari label tidak valid
+    Provider(String), // Gagal mengambil data dari provider
 }
 
 impl Display for AppError {
@@ -30,6 +31,7 @@ impl Display for AppError {
             Self::Database(message) => write!(f, "Gagal mengakses database: {message}"),
             Self::UnsupportedVersion(version) => write!(f, "schema_version {version} tidak didukung importer ini (hanya versi 3; konversi file lama dengan scripts/migrate_idx_stocks_v2_to_v3.py)"),
             Self::InvalidReference(message) => write!(f, "File referensi label tidak valid: {message}"),
+            Self::Provider(message) => write!(f, "Gagal mengambil data: {message}"),
         }
     }
 }
@@ -92,4 +94,36 @@ impl From<rusqlite::Error> for RecordError {
 
 pub(crate) fn invalid(message: impl Into<String>) -> RecordError {
     RecordError::Invalid(message.into())
+}
+
+// ProviderError -> error dari provider data (yahoofinance.com untuk saat ini).
+#[derive(Debug)]
+pub enum ProviderError {
+    RateLimited,
+    NotFound(String),
+    NoData(String),
+    Network(String),
+    Parse(String),
+    Unsupported,
+}
+
+impl Display for ProviderError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
+        match self {
+            Self::RateLimited => write!(f, "provider membatasi permintaan (rate limit)"),
+            Self::NotFound(symbol) => write!(f, "simbol tidak ditemukan: {symbol}"),
+            Self::NoData(target) => write!(f, "tidak ada data untuk {target}"),
+            Self::Network(message) => write!(f, "gangguan jaringan: {message}"),
+            Self::Parse(message) => write!(f, "respons tidak bisa dibaca: {message}"),
+            Self::Unsupported => write!(f, "fitur ini tidak didukung provider"),
+        }
+    }
+}
+
+impl std::error::Error for ProviderError {}
+
+impl From<ProviderError> for AppError {
+    fn from(error: ProviderError) -> Self {
+        Self::Provider(error.to_string())
+    }
 }
