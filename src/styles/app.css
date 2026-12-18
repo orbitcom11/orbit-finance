@@ -1,0 +1,48 @@
+/* Layout utama aplikasi + design tokens (CSS variables) */
+@layer components {
+    :root {
+        --bg: #ffffff;
+        --surface: #f6f7f9;
+        --border: #e2e5ea;
+        --text: #15181d;
+        --muted: #6b7380;
+        --accent: #3b6df0;
+        --badge-bg: #e8eefe;
+        --badge-text: #2a4fb8;
+        --up: #12834a;
+        --down: #cf2e2e;
+        color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #101216;
+            --surface: #181b21;
+            --border: #272b33;
+            --text: #e8eaee;
+            --muted: #8b93a1;
+            --accent: #6f93ff;
+            --badge-bg: #1f2a4a;
+            --badge-text: #a9bfff;
+            --up: #3ddc84;
+            --down: #ff6b6b;
+        }
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .muted {
+        color: var(--muted);
+    }
+
+    .mono {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    .strong {
+        font-weight: 600;
+    }
+}

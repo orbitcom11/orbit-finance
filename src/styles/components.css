@@ -1,0 +1,3 @@
+@import "./app.css";                     /* layout utama aplikasi                              */
+@import "./market.css";                  /* style for Halaman Markets (ListStock.ts): layout, header, toolbar, status, state, dan pager. */
+@import "./market-table.css";            /* style for Tabel Markets: tabel, badge, kolom angka, perubahan harga, dan tanda verifikasi. */

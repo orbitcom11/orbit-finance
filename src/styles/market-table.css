@@ -1,0 +1,89 @@
+/* style for Tabel Markets: tabel, badge, kolom angka, perubahan harga, dan tanda verifikasi. */
+@layer components {
+    .markets__tablewrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        transition: opacity 0.15s;
+    }
+    .markets__tablewrap[data-stale] {
+        opacity: 0.6;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+    }
+    th,
+    td {
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+    }
+    th {
+        background: var(--surface);
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+    tbody tr:hover {
+        background: var(--surface);
+    }
+    .markets__sub {
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 0.78rem;
+    }
+
+    .badge {
+        display: inline-block;
+        margin-right: 4px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        color: var(--badge-text);
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    th.num,
+    td.num {
+        text-align: right;
+    }
+    td.num {
+        font-variant-numeric: tabular-nums;
+    }
+    .chg--up {
+        color: var(--up);
+    }
+    .chg--down {
+        color: var(--down);
+    }
+    .chg--flat {
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .badge--more {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--muted);
+    }
+    .vmark {
+        margin-left: 4px;
+        color: var(--muted);
+        font-weight: 400;
+        font-size: 0.75rem;
+        display: inline-flex;
+        vertical-align: middle;
+    }
+    .vmark--ok {
+        color: var(--up);
+        font-weight: 700;
+    }
+}

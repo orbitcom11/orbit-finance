@@ -1,0 +1,84 @@
+/* style for Halaman Markets (ListStock.ts): layout, header, toolbar, status, state, dan pager. */
+@layer components {
+    .markets {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+    .markets__header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+    }
+    .markets__header h1 {
+        margin: 0;
+        font-size: 1.4rem;
+    }
+
+    .markets__count {
+        color: var(--muted);
+    }
+
+    .markets__toolbar {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0;
+    }
+    .markets__toolbar input {
+        flex: 1;
+    }
+    .markets input,
+    .markets select,
+    .markets button {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+    }
+    .markets button:not(:disabled) {
+        cursor: pointer;
+    }
+    .markets button:disabled {
+        opacity: 0.45;
+    }
+    .markets input:focus,
+    .markets select:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+    }
+
+    .markets__state {
+        padding: 32px;
+        text-align: center;
+        color: var(--muted);
+    }
+    .markets__state--error {
+        color: #d64545;
+    }
+
+    .markets__pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+
+    .markets__status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 34px;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.85rem;
+    }
+    .markets__status button {
+        padding: 5px 10px;
+        font-size: 0.82rem;
+    }
+}
