@@ -9,6 +9,9 @@ pub use stocks::{
     Page,
     FilterOption,
     StockFilters,
+    AddressInfo,
+    SectorRef,
+    StockDetail,
 };
 
 pub use market::{
@@ -19,6 +22,7 @@ pub use market::{
     Capabilities,
     FailedItem,
     EnsureHistoryReport,
+    ProviderSymbol,
 };
 
 pub use catalog::{

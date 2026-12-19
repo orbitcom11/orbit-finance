@@ -3,6 +3,11 @@ use serde::{
     Serialize,
 };
 
+use crate::models::{
+    ProviderSymbol,
+    CatalogTagRef,
+};
+
 #[derive(Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct ListStocksParams {
@@ -68,4 +73,52 @@ pub struct FilterOption {
 pub struct StockFilters {
     pub sectors: Vec<FilterOption>,
     pub indices: Vec<FilterOption>,
+}
+
+/// Satu label `catalog` beserta klasifikasinya di file referensi. 
+/// Label yang punya beberapa jenis (misalnya "Bank") muncul sebagai beberapa entri; yang belum terdaftar punya `kind` = None.
+#[derive(Debug, Serialize)]
+pub struct SectorRef {
+    pub code: String,
+    pub name: Option<String>,
+}
+
+#[derive(Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AddressInfo {
+    pub street: Option<String>,
+    pub city: Option<String>,
+    pub province: Option<String>,
+    pub postal_code: Option<String>,
+    pub country: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StockDetail {
+    pub id: i64,
+    pub symbol: String,
+    pub name: String,
+    pub short_name: Option<String>,
+    pub aliases: Vec<String>,
+    pub isin: Option<String>,
+    pub exchange: String,
+    pub currency: String,
+    pub status: String,
+    pub verified_at: Option<String>,
+    pub sector: Option<SectorRef>,
+    pub sub_sector: Option<String>,
+    pub industry: Option<String>,
+    pub sub_industry: Option<String>,
+    pub underwriters: Vec<String>,
+    pub listing_board: Option<String>,
+    pub listing_date: Option<String>,
+    pub address: AddressInfo,
+    pub emails: Vec<String>,
+    pub website: Option<String>,
+    pub indices: Vec<String>, /// Kode indeks yang diturunkan dari `catalog` (lihat importer).
+    pub catalog: Vec<String>, /// Label katalog apa adanya dari sumber.
+    pub catalog_tags: Vec<CatalogTagRef>, /// Setiap label `catalog` dengan klasifikasinya (jenis, nama, tanggal peluncuran, deskripsi).
+    pub provider_symbols: Vec<ProviderSymbol>,
+    pub quote: Option<QuoteRow>,
 }

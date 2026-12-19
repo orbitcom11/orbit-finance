@@ -1,5 +1,11 @@
 use serde::Serialize;
 
+#[derive(Debug, Serialize)]
+pub struct ProviderSymbol {
+    pub provider: String,
+    pub symbol: String,
+}
+
 // ---------------------------------------------------------------
 // Laporan
 // ---------------------------------------------------------------

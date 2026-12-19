@@ -1,3 +1,5 @@
+import { CatalogTagRef } from "./catalog";
+
 export interface ListStocksParams {
   query?: string;
   sector?: string;
@@ -52,4 +54,38 @@ export interface FilterOption {
 export interface StockFilters {
   sectors: FilterOption[];
   indices: FilterOption[];
+}
+
+export interface StockDetail {
+  id: number;
+  symbol: string;
+  name: string;
+  shortName: string | null;
+  aliases: string[];
+  isin: string | null;
+  exchange: string;
+  currency: string;
+  status: string;
+  verifiedAt: string | null;
+  sector: { code: string; name: string | null } | null;
+  subSector: string | null;
+  industry: string | null;
+  subIndustry: string | null;
+  underwriters: string[];
+  listingBoard: string | null;
+  listingDate: string | null;
+  address: {
+    street: string | null;
+    city: string | null;
+    province: string | null;
+    postalCode: string | null;
+    country: string | null;
+  };
+  emails: string[];
+  website: string | null;
+  indices: string[];
+  catalog: string[];
+  catalogTags: CatalogTagRef[];
+  providerSymbols: { provider: string; symbol: string }[];
+  quote: QuoteRow | null;
 }
