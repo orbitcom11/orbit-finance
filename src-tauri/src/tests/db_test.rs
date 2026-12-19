@@ -99,6 +99,21 @@ fn catalog_tags_table_is_case_insensitive_and_validates_kind() {
 }
 
 #[test]
+fn a_label_may_have_several_kinds_but_not_the_same_kind_twice() {
+    let conn = open_in_memory().unwrap();
+    for kind in ["sub_sector", "industry", "sub_industry"] {
+        conn.execute("INSERT INTO catalog_tags (tag, kind) VALUES ('Bank', ?1)", [kind]).unwrap();
+    }
+    // pasangan yang sama (beda huruf) tetap ditolak
+    assert!(conn.execute("INSERT INTO catalog_tags (tag, kind) VALUES ('BANK', 'industry')", []).is_err());
+    // jenis baru diterima, jenis asing ditolak
+    assert!(conn.execute("INSERT INTO catalog_tags (tag, kind) VALUES ('X', 'sub_industry')", []).is_ok());
+    assert!(conn.execute("INSERT INTO catalog_tags (tag, kind) VALUES ('Y', 'bogus')", []).is_err());
+    // kolom metadata ada
+    conn.execute("UPDATE catalog_tags SET launched_at = '1983-04-01', description = 'uji' WHERE tag = 'X'", []).unwrap();
+}
+
+#[test]
 fn migrating_twice_is_a_noop() {
     let mut conn = open_in_memory().unwrap();
     migrate(&mut conn).unwrap();
