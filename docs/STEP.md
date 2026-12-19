@@ -36,7 +36,8 @@ Choose your UI flavor | TypeScript
 pnpm add tailwindcss @tailwindcss/vite \
 pnpm add lucide-react \
 pnpm add react-router-dom \
-pnpm add @tanstack/react-query
+pnpm add @tanstack/react-query \
+pnpm add lightweight-charts
 
 cd src-tauri, 
 cargo add rusqlite --features bundled \
