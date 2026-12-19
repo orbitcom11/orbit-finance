@@ -27,6 +27,7 @@ use super::validate::{
     normalize_aliases,
     normalize_catalog,
     normalize_emails,
+    normalize_underwriters,
 };
 
 // ---------------------------------------------------------------
@@ -57,6 +58,12 @@ struct StockRecord {
 
     sector: Option<Sector>,
     sub_sector: Option<String>,
+    industry: Option<String>,
+    sub_industry: Option<String>,
+
+    #[serde(default)]
+    underwriter: Vec<String>,
+
     listing_board: Option<String>,
     listing_date: Option<String>,
     address: Option<Address>,
@@ -119,7 +126,7 @@ enum Outcome {
 // ---------------------------------------------------------------
 // API publik
 // ---------------------------------------------------------------
-const SUPPORTED_SCHEMA_VERSION: u32 = 3; /// Versi format idx_stocks.json yang dijalankan oleh importer ini.
+const SUPPORTED_SCHEMA_VERSION: u32 = 4; /// Versi format idx_stocks.json yang dijalankan oleh importer ini.
 
 /// Impor dari file JSON di disk.
 fn import_idx_stocks_file(
@@ -234,6 +241,7 @@ fn apply(
         }
     }
     let short_name = clean(&rec.short_name);
+    let underwriters_json = normalize_underwriters(&rec.underwriter)?;
     let aliases_json = normalize_aliases(&rec.aliases)?;
     let emails_json = normalize_emails(&rec.emails)?;
     let catalog_json = normalize_catalog(&rec.catalog)?;
@@ -306,8 +314,9 @@ fn apply(
     conn.execute(
         "INSERT INTO stock_profiles
              (asset_id, sector_code, sector_name, sub_sector, listing_board, listing_date,
-              website, street, city, province, postal_code, country, emails, catalog)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)
+              website, street, city, province, postal_code, country, emails, catalog,
+              industry, sub_industry, underwriters)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)
          ON CONFLICT (asset_id) DO UPDATE SET
              sector_code   = excluded.sector_code,
              sector_name   = excluded.sector_name,
@@ -321,7 +330,10 @@ fn apply(
              postal_code   = excluded.postal_code,
              country       = excluded.country,
              emails        = excluded.emails,
-             catalog       = excluded.catalog",
+             catalog       = excluded.catalog,
+             industry      = excluded.industry,
+             sub_industry  = excluded.sub_industry,
+             underwriters  = excluded.underwriters",
         params![
             asset_id,
             sector.and_then(|s| clean(&s.code)),
@@ -337,6 +349,9 @@ fn apply(
             addr.and_then(|a| clean(&a.country)),
             emails_json,
             catalog_json,
+            clean(&rec.industry),
+            clean(&rec.sub_industry),
+            underwriters_json,
         ],
     )?;
 
@@ -363,21 +378,25 @@ fn apply(
     )?;
     for tag in clean_catalog(&rec.catalog) {
         match tags.get(&tag.to_uppercase()) {
-            Some(info) if info.kind == "index" => {
-                let code = tag.to_uppercase(); // Kode indeks selalu huruf besar (Example: "Investor33" -> "INVESTOR33").
-                let name = info.name.clone().unwrap_or_else(|| code.clone());
-                conn.execute(
-                    "INSERT INTO market_indices (code, name, exchange_code)
-                     VALUES (?1, ?2, ?3)
-                     ON CONFLICT (code) DO UPDATE SET name = excluded.name",
-                    params![code, name, exchange],
-                )?;
-                conn.execute(
-                    "INSERT OR IGNORE INTO asset_indices (asset_id, index_code) VALUES (?1, ?2)",
-                    params![asset_id, code],
-                )?;
+            // Satu label boleh punya beberapa jenis; ia indeks bila salah satunya `index`.
+            Some(infos) => {
+                if let Some(idx) = infos.iter().find(|i| i.kind == "index") {
+                    // Kode indeks selalu huruf besar ("Investor33" -> "INVESTOR33").
+                    let code = tag.to_uppercase();
+                    let name = idx.name.clone().unwrap_or_else(|| code.clone());
+                    conn.execute(
+                        "INSERT INTO market_indices (code, name, exchange_code)
+                         VALUES (?1, ?2, ?3)
+                         ON CONFLICT (code) DO UPDATE SET name = excluded.name",
+                        params![code, name, exchange],
+                    )?;
+                    conn.execute(
+                        "INSERT OR IGNORE INTO asset_indices (asset_id, index_code) VALUES (?1, ?2)",
+                        params![asset_id, code],
+                    )?;
+                }
+                // selain itu (sektor, papan, sub-sektor, industri, fitur): bukan keanggotaan indeks
             }
-            Some(_) => {} // sektor, papan, sub-sektor, fitur: bukan keanggotaan indeks
             None => {
                 unknown_tags.insert(tag.to_string());
             }

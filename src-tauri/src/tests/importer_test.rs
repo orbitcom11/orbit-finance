@@ -8,25 +8,25 @@ use crate::importer::{
 };
 
 /// Referensi label untuk test (6 label).
-const TAGS: &str = r#"{ 
-    "schema_version": 2, 
-    "tags": [
-        {"tag": "IHSG", "kind": "index", "name": "IHSG (IDX Composite)"},
-        {"tag": "LQ45", "kind": "index"},
-        {"tag": "IDX30", "kind": "index"},
-        {"tag": "Investor33", "kind": "index"},
-        {"tag": "Bank", "kind": "sub_sector"},
-        {"tag": "Day Trade", "kind": "feature"}
-    ]}"#;
+const TAGS: &str = r#"{ "schema_version": 3, "tags": [
+    {"tag": "IHSG", "kind": "index", "name": "IHSG (IDX Composite)"},
+    {"tag": "LQ45", "kind": "index"},
+    {"tag": "IDX30", "kind": "index"},
+    {"tag": "Investor33", "kind": "index"},
+    {"tag": "Bank", "kind": "sub_sector"},
+    {"tag": "Day Trade", "kind": "feature"}
+]}"#;
 
 const SAMPLE: &str = r#"{
-    "schema_version": 3,
+    "schema_version": 4,
     "total": 3,
     "stocks": [
     {
         "code": "BBCA", "name": "PT Bank Central Asia Tbk",
         "short_name": "Bank Central Asia", "aliases": ["BCA", " bca ", ""],
         "isin": "id1000109507",
+        "industry": "Bank", "sub_industry": "Bank",
+        "underwriter": ["PT. Bahana Securities", " pt. bahana securities ", ""],
         "verified_at": "2026-12-13",
         "emails": ["IR@BCA.co.id", " ir@bca.co.id ", ""],
         "catalog": ["Bank", "LQ45", "Bank", " ", "ihsg", "Day Trade", "Mystery Tag"],
@@ -52,9 +52,10 @@ const SAMPLE: &str = r#"{
     },
     {
         "code": "XXXX", "name": "Record Rusak",
-        "exchange": "IDX", "currency": "IDR", "status": "bagus"
+        "exchange": "IDX", "currency": "IDR", "status": "bogus"
     }
-    ]}"#;
+    ]
+}"#;
 
 /// Database baru yang sudah berisi referensi label (seperti saat app berjalan).
 fn fresh_db() -> Connection {
@@ -144,9 +145,12 @@ fn stores_short_name_aliases_and_isin() {
         one(&conn, "SELECT short_name FROM assets WHERE symbol='BBCA'"),
         "Bank Central Asia"
     );
-    assert_eq!(one(&conn, "SELECT aliases FROM assets WHERE symbol='BBCA'"), r#"["BCA"]"#);  // dirapikan: trim, buang kosong, buang duplikat beda huruf
-    assert_eq!(one(&conn, "SELECT isin FROM assets WHERE symbol='BBCA'"), "ID1000109507"); // dinormalisasi ke huruf kapital
-    assert_eq!(one(&conn, "SELECT aliases FROM assets WHERE symbol='BBRI'"), "[]"); // saham tanpa field baru tetap valid
+    // dirapikan: trim, buang kosong, buang duplikat beda huruf
+    assert_eq!(one(&conn, "SELECT aliases FROM assets WHERE symbol='BBCA'"), r#"["BCA"]"#);
+    // dinormalisasi ke huruf kapital
+    assert_eq!(one(&conn, "SELECT isin FROM assets WHERE symbol='BBCA'"), "ID1000109507");
+    // saham tanpa field baru tetap valid
+    assert_eq!(one(&conn, "SELECT aliases FROM assets WHERE symbol='BBRI'"), "[]");
 }
 
 #[test]
@@ -219,8 +223,8 @@ fn duplicate_isin_fails_only_the_second_record() {
 #[test]
 fn old_and_future_schema_versions_are_rejected() {
     let mut conn = fresh_db();
-    for v in [2u32, 4] {
-        let json = SAMPLE.replace("\"schema_version\": 3", &format!("\"schema_version\": {v}"));
+    for v in [3u32, 5] {
+        let json = SAMPLE.replace("\"schema_version\": 4", &format!("\"schema_version\": {v}"));
         assert!(matches!(
             import_idx_stocks_str(&mut conn, &json),
             Err(AppError::UnsupportedVersion(x)) if x == v
@@ -280,10 +284,8 @@ fn index_memberships_are_derived_from_catalog_by_tag_kind() {
     // "Bank" (sub-sektor), "Day Trade" (fitur) dan "Mystery Tag" (tak dikenal) bukan indeks;
     // "ihsg" cocok dengan IHSG walau beda huruf.
     assert_eq!(members(&conn, "BBCA"), ["IHSG", "LQ45"]);
-
     // Kode indeks dinormalisasi ke huruf besar: Investor33 -> INVESTOR33.
     assert_eq!(members(&conn, "BBRI"), ["IDX30", "IHSG", "INVESTOR33", "LQ45"]);
-    
     // Nama tampilan dari referensi; tanpa nama dipakai kodenya.
     assert_eq!(one(&conn, "SELECT name FROM market_indices WHERE code='IHSG'"), "IHSG (IDX Composite)");
     assert_eq!(one(&conn, "SELECT name FROM market_indices WHERE code='LQ45'"), "LQ45");
@@ -328,9 +330,9 @@ fn reference_import_is_all_or_nothing_and_replaces_everything() {
 
     for bad in [
         r#"{"tags":[{"tag":"A","kind":"bogus"}]}"#,
-        r#"{"tags":[{"tag":"A","kind":"index"},{"tag":"a","kind":"feature"}]}"#,
+        r#"{"tags":[{"tag":"A","kind":"index"},{"tag":"a","kind":"index"}]}"#, // pasangan (label, jenis) yang sama
         r#"{"tags":[{"tag":" ","kind":"index"}]}"#,
-        r#"{"schema_version":2,"tags":[]}"#,
+        r#"{"schema_version":4,"tags":[]}"#,
     ] {
         assert!(
             matches!(import_catalog_tags_str(&mut conn, bad), Err(AppError::InvalidReference(_))),
@@ -341,9 +343,102 @@ fn reference_import_is_all_or_nothing_and_replaces_everything() {
 
     let n = import_catalog_tags_str(
         &mut conn,
-        r#"{"schema_version":2,"tags":[{"tag":"Only","kind":"index"}]}"#,
+        r#"{"schema_version":3,"tags":[{"tag":"Only","kind":"index"}]}"#,
     )
     .unwrap();
-    assert_eq!(n, 1);
+    assert_eq!(n.imported, 1);
     assert_eq!(count(&conn, "catalog_tags"), 1); // isi lama diganti seluruhnya
+}
+
+fn profile_col(conn: &Connection, sym: &str, col: &str) -> Option<String> {
+    conn.query_row(
+        &format!(
+            "SELECT sp.{col} FROM stock_profiles sp JOIN assets a ON a.id = sp.asset_id
+                WHERE a.symbol = ?1"
+        ),
+        [sym],
+        |r| r.get(0),
+    )
+    .unwrap()
+}
+
+#[test]
+fn stores_industry_sub_industry_and_normalized_underwriters() {
+    let mut conn = fresh_db();
+    import_idx_stocks_str(&mut conn, SAMPLE).unwrap();
+
+    assert_eq!(profile_col(&conn, "BBCA", "industry").as_deref(), Some("Bank"));
+    assert_eq!(profile_col(&conn, "BBCA", "sub_industry").as_deref(), Some("Bank"));
+    // duplikat beda huruf & kosong dibuang; ejaan pertama dipertahankan
+    assert_eq!(
+        profile_col(&conn, "BBCA", "underwriters").as_deref(),
+        Some(r#"["PT. Bahana Securities"]"#)
+    );
+    // saham tanpa field baru tetap valid
+    assert_eq!(profile_col(&conn, "BBRI", "industry"), None);
+    assert_eq!(profile_col(&conn, "BBRI", "underwriters").as_deref(), Some("[]"));
+}
+
+#[test]
+fn one_label_may_have_several_kinds_and_is_an_index_if_any_kind_is_index() {
+    let mut conn = crate::db::open_in_memory().unwrap();
+    let tags = r#"{"schema_version":3,"tags":[
+        {"tag":"Bank","kind":"sub_sector"},{"tag":"Bank","kind":"industry"},{"tag":"Bank","kind":"sub_industry"},
+        {"tag":"LQ45","kind":"index"},
+        {"tag":"Hybrid","kind":"sector"},{"tag":"hybrid","kind":"index"}]}"#;
+    let r = import_catalog_tags_str(&mut conn, tags).unwrap();
+    assert_eq!(r.imported, 6);
+    // konflik (indeks sekaligus sektor) hanya peringatan, bukan error
+    assert_eq!(r.warnings.len(), 1);
+    assert!(r.warnings[0].to_lowercase().contains("hybrid"));
+
+    let stock = r#"{"schema_version":4,"stocks":[{"code":"AAAA","name":"A","exchange":"IDX","currency":"IDR",
+        "catalog":["Bank","LQ45","Hybrid"]}]}"#;
+    let rep = import_idx_stocks_str(&mut conn, stock).unwrap();
+    // "Bank" dikenal walau punya 3 jenis -> bukan label tak dikenal
+    assert!(rep.failed.is_empty() && rep.warnings.is_empty(), "{:?}", rep);
+    // hanya yang punya jenis `index` menjadi keanggotaan indeks
+    assert_eq!(members(&conn, "AAAA"), ["HYBRID", "LQ45"]);
+}
+
+#[test]
+fn launch_dates_are_converted_and_descriptions_stored() {
+    let mut conn = crate::db::open_in_memory().unwrap();
+    let json = r#"{"schema_version":3,"tags":[
+        {"tag":"IHSG","kind":"index","name":"Indeks Harga Saham Gabungan (IHSG)",
+        "tanggal peluncuran":"01-04-1983","description":"Indeks gabungan"},
+        {"tag":"X","kind":"industry"}]}"#;
+    import_catalog_tags_str(&mut conn, json).unwrap();
+
+    let (launched, desc): (Option<String>, Option<String>) = conn
+        .query_row(
+            "SELECT launched_at, description FROM catalog_tags WHERE tag='IHSG'",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .unwrap();
+    assert_eq!(launched.as_deref(), Some("1983-04-01")); // DD-MM-YYYY -> ISO
+    assert_eq!(desc.as_deref(), Some("Indeks gabungan"));
+    let none: Option<String> = conn
+        .query_row("SELECT launched_at FROM catalog_tags WHERE tag='X'", [], |r| r.get(0))
+        .unwrap();
+    assert!(none.is_none());
+
+    for bad in ["31-02-2020", "29-02-2023", "2020-01-01", "1-1-2020", "00-01-2020", "15-13-2020", "ab-cd-efgh"] {
+        let j = format!(r#"{{"tags":[{{"tag":"T","kind":"index","tanggal peluncuran":"{bad}"}}]}}"#);
+        assert!(
+            matches!(import_catalog_tags_str(&mut conn, &j), Err(AppError::InvalidReference(_))),
+            "{bad} seharusnya ditolak"
+        );
+    }
+    // tahun kabisat sah
+    let leap = r#"{"tags":[{"tag":"T","kind":"index","tanggal peluncuran":"29-02-2024"}]}"#;
+    assert!(import_catalog_tags_str(&mut conn, leap).is_ok());
+}
+
+#[test]
+fn new_tag_kinds_are_accepted() {
+    let mut conn = crate::db::open_in_memory().unwrap();
+    let json = r#"{"tags":[{"tag":"A","kind":"industry"},{"tag":"B","kind":"sub_industry"}]}"#;
+    assert_eq!(import_catalog_tags_str(&mut conn, json).unwrap().imported, 2);
 }

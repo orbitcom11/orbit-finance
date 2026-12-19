@@ -46,6 +46,19 @@ pub(super) fn normalize_emails(emails: &[String]) -> Result<String, RecordError>
     serde_json::to_string(&out).map_err(|e| invalid(format!("emails tidak valid: {e}")))
 }
 
+/// Nama penjamin emisi: dirapikan (trim, buang kosong, buang duplikat tanpa membedakan huruf), ejaan dan urutan asli dipertahankan. Ejaan tidak diperbaiki otomatis.
+pub(super) fn normalize_underwriters(items: &[String]) -> Result<String, RecordError> {
+    let mut seen = HashSet::new();
+    let mut out: Vec<&str> = Vec::new();
+    for i in items {
+        let i = i.trim();
+        if !i.is_empty() && seen.insert(i.to_lowercase()) {
+            out.push(i);
+        }
+    }
+    serde_json::to_string(&out).map_err(|e| invalid(format!("underwriter tidak valid: {e}")))
+}
+
 /// Label katalog dari sumber: disimpan apa adanya (hanya trim, buang kosong dan duplikat persis), urutan asli dipertahankan.
 pub fn clean_catalog(items: &[String]) -> Vec<&str> {
     let mut seen = HashSet::new();
