@@ -18,6 +18,7 @@ pub use market::{
     ProviderInfo,
     Capabilities,
     FailedItem,
+    EnsureHistoryReport,
 };
 
 pub use catalog::{

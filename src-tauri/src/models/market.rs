@@ -69,3 +69,11 @@ pub struct Capabilities {
     pub foreign_flow: bool,
     pub order_book: bool,
 }
+
+#[derive(Debug, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct EnsureHistoryReport {
+    pub synced: bool,
+    pub range: Option<String>, /// Rentang yang diminta ke provider ("max" atau "1mo"); None jika dilewati.
+    pub report: Option<HistoryReport>,
+}

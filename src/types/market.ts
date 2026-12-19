@@ -35,3 +35,9 @@ export interface ProviderInfo {
     orderBook: boolean;
   };
 }
+
+export interface EnsureHistoryReport {
+  synced: boolean;
+  range: string | null;
+  report: HistoryReport | null;
+}
