@@ -51,6 +51,7 @@ pub fn run() {
             commands::market::get_history,
             commands::market::ensure_history,
             commands::market::list_providers,
+            commands::detail::get_stock_detail,
         ])
         .run(tauri::generate_context!())
         .expect("gagal menjalankan Orbit Finance");
@@ -64,7 +65,12 @@ fn sync_seed_data(conn: &mut Connection) {
 
     // 1) Referensi label lebih dulu:  importer saham memakainya untuk menurunkan keanggotaan indeks.
     match importer::import_catalog_tags_str(conn, TAGS_JSON) {
-        Ok(n) => eprintln!("[seed] referensi label: {n} label"),
+        Ok(r) => {
+            eprintln!("[seed] referensi label: {} entri", r.imported);
+            for w in &r.warnings {
+                eprintln!("[seed]   peringatan: {w}");
+            }
+        }
         Err(e) => eprintln!("[seed] referensi label gagal diimpor (indeks tidak akan terisi): {e}"),
     }
 
