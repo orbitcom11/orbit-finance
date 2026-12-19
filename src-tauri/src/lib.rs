@@ -49,6 +49,7 @@ pub fn run() {
             commands::market::refresh_quotes,
             commands::market::sync_history,
             commands::market::get_history,
+            commands::market::ensure_history,
             commands::market::list_providers,
         ])
         .run(tauri::generate_context!())

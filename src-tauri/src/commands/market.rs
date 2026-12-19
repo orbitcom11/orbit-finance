@@ -8,6 +8,7 @@ use crate::models::{
     HistoryReport,
     BarRow,
     ProviderInfo,
+    EnsureHistoryReport,
 };
 use crate::providers::{ 
     HistoryRange, 
@@ -38,6 +39,19 @@ pub async fn sync_history(
 ) -> Result<HistoryReport, String> {
     let range: HistoryRange = range.as_deref().unwrap_or("1y").parse()?;
     market::sync_history(&db, &providers, asset_id, range).await
+}
+
+/// Pastikan riwayat harga tersedia dan cukup segar (baru diambil pertama kali melalui panggilan api provider); dipanggil saat pertama kali halaman detail code stocks dibuka.
+/// Langkah pertama kali: mengambil seluruh riwayat. 
+/// Selanjutnya: cukup segarkan (refersh) data history sebulan terakhir, dan akan dilewati (next) apabila data baru saja diambil (kurang dari 10 menit) kecuali `force`.
+#[tauri::command]
+pub async fn ensure_history(
+    db: State<'_, Db>,
+    providers: State<'_, Providers>,
+    asset_id: i64,
+    force: Option<bool>,
+) -> Result<EnsureHistoryReport, String> {
+    market::ensure_history(&db, &providers, asset_id, force.unwrap_or(false)).await
 }
 
 /// Membaca riwayat yang sudah tersimpan (tanpa jaringan). 
