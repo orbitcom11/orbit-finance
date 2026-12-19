@@ -17,12 +17,14 @@ use std::sync::{
     Arc,
     Mutex,
 };
+use rusqlite::params;
 
 use crate::core::ProviderError;
 use crate::db::Db;
 use crate::models::{
     HistoryReport,
     Capabilities,
+    EnsureHistoryReport,
 };
 use crate::importer::import_idx_stocks_str;
 use crate::providers::{
@@ -39,9 +41,10 @@ use crate::services::{
     refresh_quotes,
     sync_history,
     read_history,
+    ensure_history,
 };
 
-const DATA: &str = r#"{ "schema_version": 3, "stocks": [
+const DATA: &str = r#"{ "schema_version": 4, "stocks": [
     { "code": "BBCA", "name": "A", "exchange": "IDX", "currency": "IDR",
     "provider_symbols": {"yahoo": "BBCA.JK"}, "sector": {"code":"IDXFINANCE","name":"Keuangan"} },
     { "code": "BBRI", "name": "B", "exchange": "IDX", "currency": "IDR",
@@ -55,13 +58,14 @@ const DATA: &str = r#"{ "schema_version": 3, "stocks": [
 /// Provider palsu: harga = 1000 + panjang simbol; simbol tertentu dibuat gagal.
 struct Fake {
     calls: AtomicUsize,
+    ranges: Mutex<Vec<&'static str>>,
     fail_symbol: Option<&'static str>,
     rate_limit_symbol: Option<&'static str>,
 }
 
 impl Fake {
     fn ok() -> Arc<Self> {
-        Arc::new(Self { calls: AtomicUsize::new(0), fail_symbol: None, rate_limit_symbol: None })
+        Arc::new(Self { calls: AtomicUsize::new(0), ranges: Mutex::new(vec![]), fail_symbol: None, rate_limit_symbol: None })
     }
 }
 
@@ -85,7 +89,8 @@ impl MarketDataProvider for Fake {
             is_delayed: true,
         })
     }
-    async fn fetch_history(&self, _s: &str, _r: HistoryRange) -> Result<History, ProviderError> {
+    async fn fetch_history(&self, _s: &str, r: HistoryRange) -> Result<History, ProviderError> {
+        self.ranges.lock().unwrap().push(r.as_str());
         let d = |day| NaiveDate::from_ymd_opt(2026, 12, day).unwrap();
         Ok(History {
             bars: vec![
@@ -165,6 +170,7 @@ async fn one_failure_does_not_block_the_others() {
     let (db, ids) = setup();
     let fake = Arc::new(Fake {
         calls: AtomicUsize::new(0),
+        ranges: Mutex::new(vec![]),
         fail_symbol: Some("BBRI.JK"),
         rate_limit_symbol: None,
     });
@@ -182,6 +188,7 @@ async fn rate_limit_is_flagged() {
     let (db, ids) = setup();
     let fake = Arc::new(Fake {
         calls: AtomicUsize::new(0),
+        ranges: Mutex::new(vec![]),
         fail_symbol: None,
         rate_limit_symbol: Some("BMRI.JK"),
     });
@@ -250,6 +257,76 @@ async fn read_history_returns_latest_bars_oldest_first() {
     assert_eq!(all[1].adj_close, None);
 }
 
+/// Mengisi `n` bar harian palsu untuk satu aset (langsung ke database).
+fn seed_bars(db: &Db, asset_id: i64, n: i64) {
+    db.0.lock().unwrap().execute(
+        "WITH RECURSIVE s(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM s WHERE i < ?2 - 1)
+            INSERT INTO prices_daily (asset_id, date, close, source)
+            SELECT ?1, date('2026-01-01', '+' || i || ' days'), 100 + i, 'test' FROM s",
+        params![asset_id, n],
+    ).unwrap();
+}
+
+fn make_stale(db: &Db) {
+    db.0.lock().unwrap()
+        .execute("UPDATE prices_daily SET fetched_at = datetime('now', '-1 hour')", [])
+        .unwrap();
+}
+
+#[tokio::test]
+async fn ensure_history_first_open_fetches_everything_then_skips_while_fresh() {
+    let (db, ids) = setup();
+    let fake = Fake::ok();
+    let p = providers(fake.clone());
+
+    let first = ensure_history(&db, &p, ids[0], false).await.unwrap();
+    assert!(first.synced);
+    assert_eq!(first.range.as_deref(), Some("max"));
+    assert_eq!(first.report.unwrap().bars, 2);
+
+    let second = ensure_history(&db, &p, ids[0], false).await.unwrap();
+    assert_eq!(second, EnsureHistoryReport { synced: false, range: None, report: None });
+    assert_eq!(fake.ranges.lock().unwrap().as_slice(), ["max"]); // tidak memanggil provider lagi
+}
+
+#[tokio::test]
+async fn ensure_history_refreshes_only_the_last_month_once_history_is_long_enough() {
+    let (db, ids) = setup();
+    let fake = Fake::ok();
+    let p = providers(fake.clone());
+    seed_bars(&db, ids[0], 100);
+
+    // masih segar -> dilewati
+    assert!(!ensure_history(&db, &p, ids[0], false).await.unwrap().synced);
+    // dipaksa -> sebulan terakhir saja
+    let forced = ensure_history(&db, &p, ids[0], true).await.unwrap();
+    assert_eq!(forced.range.as_deref(), Some("1mo"));
+    // sudah basi -> sebulan terakhir
+    make_stale(&db);
+    let stale = ensure_history(&db, &p, ids[0], false).await.unwrap();
+    assert_eq!(stale.range.as_deref(), Some("1mo"));
+    assert_eq!(fake.ranges.lock().unwrap().as_slice(), ["1mo", "1mo"]);
+}
+
+#[tokio::test]
+async fn ensure_history_refetches_everything_when_the_stored_history_is_short() {
+    let (db, ids) = setup();
+    let fake = Fake::ok();
+    let p = providers(fake.clone());
+    seed_bars(&db, ids[0], 10); // contoh: pernah mencoba sync riwayat pendek
+    make_stale(&db);
+
+    let r = ensure_history(&db, &p, ids[0], false).await.unwrap();
+    assert_eq!(r.range.as_deref(), Some("max"));
+}
+
+#[tokio::test]
+async fn ensure_history_propagates_the_missing_symbol_error() {
+    let (db, ids) = setup();
+    let err = ensure_history(&db, &providers(Fake::ok()), ids[3], false).await.unwrap_err();
+    assert!(err.contains("tidak punya simbol"));
+}
+
 /// Future harus `Send` agar bisa dipakai di command async Tauri. 
 /// Kalau ada kunci database yang tertahan melewati `.await`, test ini gagal dikompilasi.
 #[test]
@@ -259,4 +336,5 @@ fn service_futures_are_send() {
     let p = providers(Fake::ok());
     assert_send(refresh_quotes(&db, &p, &[], false));
     assert_send(sync_history(&db, &p, 1, HistoryRange::OneYear));
+    assert_send(ensure_history(&db, &p, 1, false));
 }

@@ -24,6 +24,7 @@ use crate::models::{
     HistoryReport,
     BarRow,
     FailedItem,
+    EnsureHistoryReport,
 };
 use crate::providers::{
     History, 
@@ -229,6 +230,53 @@ pub async fn sync_history(
     let report = store_history(&tx, asset_id, &history, provider.id()).map_err(|e| e.to_string())?;
     tx.commit().map_err(|e| e.to_string())?;
     Ok(report)
+}
+
+const HISTORY_FRESH_SECS: i64 = 600; /// Riwayat yang diambil kurang dari ini dianggap masih segar.
+const MIN_BARS_FOR_INCREMENTAL: i64 = 60; /// Di bawah jumlah bar ini riwayat dianggap belum lengkap, sehingga yang diambil kembali seluruhnya.
+
+/// Mengatur kapan riwayat perlu diambil, agar membuka halaman detail berulang kali tidak membanjiri request ke provider:
+/// 
+///  - baru saja diambil (< 10 menit) dan tidak dipaksa  -> dilewati
+///  - riwayat kosong atau pendek (< 60 bar)             -> ambil seluruh riwayat ("max")
+///  - selain itu                                        -> segarkan sebulan terakhir ("1mo")
+pub async fn ensure_history(
+    db: &Db,
+    providers: &Providers,
+    asset_id: i64,
+    force: bool,
+) -> Result<EnsureHistoryReport, String> {
+    let (count, fresh): (i64, bool) = {
+        let conn = lock(db)?;
+        conn.query_row(
+            "SELECT COUNT(*),
+                    COALESCE(MAX(fetched_at) > datetime('now', ?2), 0)
+             FROM prices_daily WHERE asset_id = ?1",
+            params![asset_id, format!("-{HISTORY_FRESH_SECS} seconds")],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .map_err(|e| e.to_string())?
+    };
+
+    let range = if fresh && !force {
+        None
+    } else if count < MIN_BARS_FOR_INCREMENTAL {
+        Some(HistoryRange::Max)
+    } else {
+        Some(HistoryRange::OneMonth)
+    };
+
+    match range {
+        None => Ok(EnsureHistoryReport { synced: false, range: None, report: None }),
+        Some(r) => {
+            let report = sync_history(db, providers, asset_id, r).await?;
+            Ok(EnsureHistoryReport {
+                synced: true,
+                range: Some(r.as_str().to_string()),
+                report: Some(report),
+            })
+        }
+    }
 }
 
 pub fn store_history(
