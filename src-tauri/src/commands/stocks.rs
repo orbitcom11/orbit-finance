@@ -19,6 +19,29 @@ use crate::{
     db::Db,
 };
 
+/// Baca 10 kolom kuotasi mulai dari indeks `first`. 
+/// None jika belum ada kuotasi (hasil LEFT JOIN yang kosong).
+pub fn read_quote(
+    r: &rusqlite::Row<'_>,
+    first: usize,
+) -> rusqlite::Result<Option<QuoteRow>> {
+    let Some(price) = r.get::<_, Option<f64>>(first)? else {
+        return Ok(None);
+    };
+    Ok(Some(QuoteRow {
+        price,
+        change_abs: r.get(first + 1)?,
+        change_pct: r.get(first + 2)?,
+        volume: r.get(first + 3)?,
+        as_of: r.get(first + 4)?,
+        fetched_at: r.get(first + 5)?,
+        is_delayed: r.get::<_, i64>(first + 6)? != 0,
+        source: r.get(first + 7)?,
+        day_high: r.get(first + 8)?,
+        day_low: r.get(first + 9)?,
+    }))
+}
+
 // ---------------------------------------------------------------
 // Command
 // ---------------------------------------------------------------
@@ -42,6 +65,10 @@ pub fn list_filters(
 // ---------------------------------------------------------------
 // Query
 // ---------------------------------------------------------------
+
+/// Kolom kuotasi dari `quotes_latest` (alias `ql`). Urutannya harus sama dengan `read_quote`.
+pub const QUOTE_COLUMNS: &str = "ql.price, ql.change_abs, ql.change_pct, ql.volume, \
+     ql.as_of, ql.fetched_at, ql.is_delayed, ql.source, ql.day_high, ql.day_low";
 
 /// Tanpa pencarian: daftar biasa, urut berdasarkan kode.
 const FROM_BROWSE: &str = "
@@ -113,8 +140,7 @@ pub fn query_stocks(conn: &Connection, p: &ListStocksParams) -> rusqlite::Result
                 sp.sector_name, sp.sub_sector, sp.listing_date,
                 (SELECT group_concat(index_code, ',')
                    FROM asset_indices WHERE asset_id = a.id) AS indices,
-                ql.price, ql.change_abs, ql.change_pct, ql.volume,
-                ql.as_of, ql.fetched_at, ql.is_delayed, ql.source
+                {QUOTE_COLUMNS}
          {from}
          {order}
          LIMIT :limit OFFSET :offset"
@@ -139,20 +165,8 @@ pub fn query_stocks(conn: &Connection, p: &ListStocksParams) -> rusqlite::Result
             .unwrap_or_default();
         indices.sort();
 
-        // Kolom 14..21 berasal dari LEFT JOIN: semuanya NULL jika belum ada kuotasi.
-        let quote = match r.get::<_, Option<f64>>(14)? {
-            Some(price) => Some(QuoteRow {
-                price,
-                change_abs: r.get(15)?,
-                change_pct: r.get(16)?,
-                volume: r.get(17)?,
-                as_of: r.get(18)?,
-                fetched_at: r.get(19)?,
-                is_delayed: r.get::<_, i64>(20)? != 0,
-                source: r.get(21)?,
-            }),
-            None => None,
-        };
+        // Kolom 14..23 berasal dari LEFT JOIN: semuanya NULL jika belum ada kuotasi.
+        let quote = read_quote(r, 14)?;
 
         Ok(StockRow {
             id: r.get(0)?,
@@ -190,6 +204,7 @@ pub fn query_filters(conn: &Connection) -> rusqlite::Result<StockFilters> {
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
 
+    // Dropdown indeks menampilkan kodenya (LQ45, IDX30, ...), bukan nama panjang, jadi nilai dan label sama-sama diambil dari kolom `code`.
     let indices = conn
         .prepare(
             "SELECT mi.code

@@ -25,6 +25,8 @@ pub struct QuoteRow {
     pub fetched_at: String,/// Waktu aplikasi mengambil data (UTC, "YYYY-MM-DD HH:MM:SS").
     pub is_delayed: bool,
     pub source: String,
+    pub day_high: Option<f64>,
+    pub day_low: Option<f64>,
 }
 
 #[derive(Debug, Serialize)]

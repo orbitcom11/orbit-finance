@@ -15,6 +15,8 @@ export interface QuoteRow {
   fetchedAt: string; // "YYYY-MM-DD HH:MM:SS", UTC: waktu app mengambil data
   isDelayed: boolean;
   source: string;
+  dayHigh: number | null;
+  dayLow: number | null;
 }
 
 export interface StockRow {

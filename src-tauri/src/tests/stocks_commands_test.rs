@@ -12,7 +12,7 @@ use crate::commands::{
 };
 
 const DATA: &str = r#"{
-    "schema_version": 3,
+    "schema_version": 4,
     "stocks": [
     { "code": "BBCA", "name": "PT Bank Central Asia Tbk", "short_name": "Bank Central Asia",
         "aliases": ["BCA"], "isin": "ID1000109507", "verified_at": "2026-12-13", "exchange": "IDX", "currency": "IDR",
@@ -133,8 +133,8 @@ fn rows_carry_latest_quote_when_available() {
     let conn = db();
     conn.execute(
         "INSERT INTO quotes_latest
-                (asset_id, price, change_abs, change_pct, volume, is_delayed, as_of, source)
-            SELECT id, 9050, 30, 0.33, 81234500, 1, '2026-12-10T08:49:50Z', 'yahoo'
+                (asset_id, price, change_abs, change_pct, volume, is_delayed, as_of, source, day_high, day_low)
+            SELECT id, 9050, 30, 0.33, 81234500, 1, '2026-12-10T08:49:50Z', 'yahoo', 9100, 8975
             FROM assets WHERE symbol = 'BBCA'",
         [],
     )
@@ -147,6 +147,7 @@ fn rows_carry_latest_quote_when_available() {
     assert_eq!((q.price, q.change_abs, q.volume), (9050.0, Some(30.0), Some(81234500.0)));
     assert!(q.is_delayed && q.source == "yahoo" && q.as_of == "2026-12-10T08:49:50Z");
     assert!(!q.fetched_at.is_empty());
+    assert_eq!((q.day_high, q.day_low), (Some(9100.0), Some(8975.0)));
 
     let bmri = page.items.iter().find(|s| s.symbol == "BMRI").unwrap();
     assert!(bmri.quote.is_none()); // belum pernah diambil
@@ -175,5 +176,8 @@ fn filters_list_only_populated_options() {
     // Diurutkan berdasarkan label tampilan: "Infrastruktur" < "Keuangan".
     assert_eq!(sectors, ["IDXINFRA", "IDXFINANCE"]);
     assert!(f.indices.iter().any(|i| i.value == "LQ45"));
+
+    // Label indeks = kodenya sendiri (bukan nama panjang).
+    assert!(f.indices.iter().all(|i| i.label == i.value));
     assert!(!f.indices.iter().any(|i| i.value == "IDX30")); // tanpa anggota
 }
