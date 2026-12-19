@@ -14,7 +14,7 @@
       "type": "string"
     },
     "schema_version": {
-      "const": 2
+      "const": 3
     },
     "tags": {
       "type": "array",
@@ -37,6 +37,8 @@
               "sector",
               "board",
               "sub_sector",
+              "industry",
+              "sub_industry",
               "feature",
               "other"
             ],

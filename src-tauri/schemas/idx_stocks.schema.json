@@ -15,7 +15,7 @@
       "type": "string"
     },
     "schema_version": {
-      "const": 3
+      "const": 4
     },
     "total": {
       "type": "integer",
@@ -110,6 +110,14 @@
           "type": "string",
           "minLength": 1
         },
+        "industry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sub_industry": {
+          "type": "string",
+          "minLength": 1
+        },
         "listing_board": {
           "type": "string",
           "minLength": 1
@@ -164,6 +172,15 @@
           },
           "uniqueItems": true,
           "description": "Label katalog dari sumber, apa adanya (campuran: sub-sektor, papan, indeks, fitur perdagangan). Ini SATU-SATUNYA sumber keanggotaan indeks: jenis tiap label didefinisikan di idx_catalog_tags.json. Label yang belum ada di file itu disimpan tetapi tidak dianggap indeks."
+        },
+        "underwriter": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Underwriter merupakan pihak (individu, perusahaan sekuritas, atau lembaga keuangan) yang bertugas menilai, menanggung, atau menjamin risiko finansial dalam transaksi asuransi, pinjaman, maupun pasar modal. Di pasar modal Indonesia, istilah ini juga dikenal sebagai penjamin emisi efek."
         },
         "status": {
           "enum": [

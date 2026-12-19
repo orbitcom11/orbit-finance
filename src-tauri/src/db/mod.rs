@@ -16,6 +16,7 @@ pub const MIGRATIONS: &[(i64, &str)] = &[
     (2, include_str!("../../migrations/002_asset_search_fields.sql")),
     (3, include_str!("../../migrations/003_emails_catalog.sql")),
     (4, include_str!("../../migrations/004_catalog_tags.sql")),
+    (5, include_str!("../..//migrations/005_schema_v4_industry_underwriter_tag_meta.sql")),
 ];
 
 pub fn open(path: &Path) -> rusqlite::Result<Connection> {
