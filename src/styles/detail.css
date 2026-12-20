@@ -1,0 +1,309 @@
+/* style for StockDetail module*/
+@layer components {
+    .detail {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+
+    .detail button {
+        padding: 7px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+    }
+
+    .detail button:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    .detail__back {
+        margin-bottom: 16px;
+    }
+
+    .detail__head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 18px;
+    }
+
+    .detail__head h1 {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 0;
+        font-size: 1.6rem;
+    }
+
+    .detail__name {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .detail__head p {
+        margin: 4px 0 0;
+    }
+
+    .detail__price {
+        text-align: right;
+    }
+
+    .detail__big {
+        font-size: 2rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+    }
+
+    .detail__cur {
+        font-size: 0.9rem;
+        font-weight: 400;
+    }
+
+    .detail__asof {
+        font-size: 0.8rem;
+    }
+
+    .card {
+        margin-bottom: 18px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+    }
+
+    .card h2 {
+        margin: 0 0 12px;
+        font-size: 1rem;
+    }
+
+    .card__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+        font-size: 0.82rem;
+    }
+
+    /* ---- grafik ---- */
+    .pchart__toolbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+    .seg {
+        display: inline-flex;
+    }
+
+    .seg button {
+        border-radius: 0;
+        margin-left: -1px;
+        padding: 5px 11px;
+    }
+
+    .seg button:first-child {
+        border-radius: 8px 0 0 8px;
+        margin-left: 0;
+    }
+
+    .seg button:last-child {
+        border-radius: 0 8px 8px 0;
+    }
+
+    .seg button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        position: relative;
+    }
+
+    .pchart__legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        min-height: 22px;
+        margin-bottom: 6px;
+        font-size: 0.82rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pchart__legend i {
+        margin-right: 3px;
+        color: var(--muted);
+        font-style: normal;
+    }
+
+    .pchart__canvas {
+        position: relative;
+        height: 400px;
+    }
+
+    .pchart__chart {
+        position: absolute;
+        inset: 0;
+    }
+
+    .pchart__overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--muted);
+    }
+
+    .stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* ---- statistik & profil ---- */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 10px;
+        margin: 0 0 10px;
+    }
+
+    .stat {
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+    }
+
+    .stat dt {
+        color: var(--muted);
+        font-size: 0.78rem;
+    }
+
+    .stat dd {
+        margin: 4px 0 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .small {
+        margin: 0 0 18px;
+        font-size: 0.8rem;
+    }
+
+    .profile {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 4px 32px;
+        margin: 0;
+    }
+
+    .prow {
+        display: flex;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .prow dt {
+        flex: 0 0 150px;
+        color: var(--muted);
+        font-size: 0.85rem;
+    }
+
+    .prow dd {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .catalog {
+        margin-top: 12px;
+        font-size: 0.85rem;
+    }
+
+    .catalog summary {
+        cursor: pointer;
+        color: var(--muted);
+    }
+
+    .badge--plain {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    .detail .mono {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    .detail .muted {
+        color: var(--muted);
+    }
+
+    .detail .chg--up {
+        color: var(--up);
+    }
+
+    .detail .chg--down {
+        color: var(--down);
+    }
+
+    .detail .chg--flat {
+        color: var(--muted);
+    }
+
+    .detail .badge {
+        display: inline-block;
+        margin: 0 4px 4px 0;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        color: var(--badge-text);
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    @media (max-width: 760px) {
+        .detail__head {
+            flex-direction: column;
+        }
+
+        .detail__price {
+            text-align: left;
+        }
+    }
+
+    .plain-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .plain-list li {
+        padding: 1px 0;
+    }
+
+    .catalog__group h3 {
+        margin: 12px 0 4px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+    }
+
+    .catalog__group p {
+        margin: 0;
+    }
+}
