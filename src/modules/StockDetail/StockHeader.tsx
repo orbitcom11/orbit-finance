@@ -4,7 +4,7 @@ import {
     formatPrice,
 } from "../../lib/format";
 
-import { PriceChange } from "../dashboard/PriceChange";
+import { PriceChange } from "../Dashboard/PriceChange";
 
 export function StockHeader({ detail: d }: { detail: StockDetail }) {
     const q = d.quote ?? null;

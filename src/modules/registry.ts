@@ -1,5 +1,5 @@
 import { LayoutDashboard } from "lucide-react";
-import { Dashboard } from "./dashboard/Dashboard";
+import { Dashboard } from "./Dashboard/Dashboard";
 
 import type { ModuleDefinition, ModuleId } from "../types";
 

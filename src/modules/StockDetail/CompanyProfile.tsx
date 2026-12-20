@@ -6,7 +6,7 @@ import {
 } from "../../types";
 import { formatDate } from "../../lib";
 
-import { IndexBadges } from "../dashboard/IndexBadges";
+import { IndexBadges } from "../Dashboard/IndexBadges";
 
 import { CatalogLabels } from "./CatalogLabels";
 
