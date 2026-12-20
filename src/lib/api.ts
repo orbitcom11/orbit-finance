@@ -2,7 +2,18 @@
 // Semua pemanggilan invoke() di lib.rs melalui file ini, jadi nama command dan bentuk datanya terpusat di satu tempat.
 import { invoke } from "@tauri-apps/api/core";
 
-import { ListStocksParams, Page, StockRow, StockFilters, RefreshReport, HistoryReport, BarRow, ProviderInfo, } from "../types";
+import { 
+  ListStocksParams, 
+  Page, 
+  StockRow, 
+  StockFilters, 
+  RefreshReport, 
+  HistoryReport, 
+  BarRow, 
+  ProviderInfo, 
+  StockDetail,
+  EnsureHistoryReport,
+} from "../types";
 
 export const api = {
   listStocks: (params: ListStocksParams) =>
@@ -15,4 +26,7 @@ export const api = {
   getHistory: (assetId: number, limit?: number) =>
     invoke<BarRow[]>("get_history", { assetId, limit }),
   listProviders: () => invoke<ProviderInfo[]>("list_providers"),
+  getStockDetail: (assetId: number) => invoke<StockDetail>("get_stock_detail", { assetId }),
+  ensureHistory: (assetId: number, force = false) =>
+    invoke<EnsureHistoryReport>("ensure_history", { assetId, force }),
 };
