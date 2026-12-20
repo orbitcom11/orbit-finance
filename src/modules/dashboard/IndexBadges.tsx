@@ -1,5 +1,4 @@
-const MAX_INDEX_BADGES = 3;
-
+// Lencana indeks yang dipakai di daftar saham dan halaman detail.
 // Indeks yang paling informatif ditampilkan lebih dulu; IHSG (semua saham ikut) paling akhir.
 const INDEX_PRIORITY = ["LQ45", "IDX30", "IDX80", "KOMPAS100"];
 
@@ -9,14 +8,21 @@ function rankIndex(code: string): number {
   return i === -1 ? 100 : i;
 }
 
-export function IndexBadges({ indices }: { indices: string[] }) {
+interface Props {
+  indices: string[];
+  max?: number;
+  
+  titles?: Record<string, string>; // Keterangan per kode indeks (huruf besar), ditampilkan sebagai tooltip.
+}
+
+export function IndexBadges({ indices, max, titles }: Props) {
   const sorted = [...indices].sort((a, b) => rankIndex(a) - rankIndex(b) || a.localeCompare(b));
-  const shown = sorted.slice(0, MAX_INDEX_BADGES);
+  const shown = max === undefined ? sorted : sorted.slice(0, max);
   const hidden = sorted.length - shown.length;
   return (
     <span title={sorted.join(", ")}>
       {shown.map((i) => (
-        <span key={i} className="badge">
+        <span key={i} className="badge" title={titles?.[i]}>
           {i}
         </span>
       ))}
