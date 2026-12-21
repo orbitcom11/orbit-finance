@@ -1,3 +1,8 @@
+import { 
+  ChevronLeft, 
+  ChevronRight, 
+} from "lucide-react";
+
 interface PaginationProps {
   page: number;
   totalPages: number;
@@ -6,16 +11,21 @@ interface PaginationProps {
 }
 
 export function Pagination({ page, totalPages, onPrev, onNext }: PaginationProps) {
+  const hasPrev = page > 1;
+  const hasNext = page < totalPages;
+
   return (
     <footer className="markets__pager">
-      <button disabled={page <= 1} onClick={onPrev}>
-        ← Sebelumnya
+      <button type="button" data-hidden={!hasPrev || undefined} onClick={onPrev}>
+        <ChevronLeft size={16} aria-hidden="true" />
+        Sebelumnya
       </button>
       <span>
         Halaman {page} dari {totalPages}
       </span>
-      <button disabled={page >= totalPages} onClick={onNext}>
-        Berikutnya →
+      <button type="button" data-hidden={!hasNext || undefined} onClick={onNext}>
+        Berikutnya
+        <ChevronRight size={16} aria-hidden="true" />
       </button>
     </footer>
   );

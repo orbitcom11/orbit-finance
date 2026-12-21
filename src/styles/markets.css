@@ -5,11 +5,13 @@
         margin: 0 auto;
         padding: 24px;
     }
+
     .markets__header {
         display: flex;
         align-items: baseline;
         gap: 12px;
     }
+
     .markets__header h1 {
         margin: 0;
         font-size: 1.4rem;
@@ -24,9 +26,11 @@
         gap: 8px;
         margin: 16px 0;
     }
+
     .markets__toolbar input {
         flex: 1;
     }
+
     .markets input,
     .markets select,
     .markets button {
@@ -37,12 +41,15 @@
         color: var(--text);
         font: inherit;
     }
+
     .markets button:not(:disabled) {
         cursor: pointer;
     }
+
     .markets button:disabled {
         opacity: 0.45;
     }
+
     .markets input:focus,
     .markets select:focus {
         outline: 2px solid var(--accent);
@@ -54,6 +61,7 @@
         text-align: center;
         color: var(--muted);
     }
+
     .markets__state--error {
         color: #d64545;
     }
@@ -67,6 +75,16 @@
         font-size: 0.9rem;
     }
 
+    .markets__pager button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .markets__pager button[data-hidden] {
+        visibility: hidden;
+    }
+
     .markets__status {
         display: flex;
         align-items: center;
@@ -77,6 +95,7 @@
         color: var(--muted);
         font-size: 0.85rem;
     }
+
     .markets__status button {
         padding: 5px 10px;
         font-size: 0.82rem;
