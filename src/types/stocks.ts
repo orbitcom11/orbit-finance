@@ -21,6 +21,7 @@ export interface QuoteRow {
   dayLow: number | null;
 }
 
+// interface data buat nampilin data yang ada di list stock dashboard (tabel)
 export interface StockRow {
   id: number;
   symbol: string;
@@ -34,6 +35,7 @@ export interface StockRow {
   verifiedAt: string | null; // YYYY-MM-DD; null = belum diverifikasi
   sector: string | null;
   subSector: string | null;
+  listingBoard: string | null;
   listingDate: string | null; // YYYY-MM-DD
   indices: string[];
   quote: QuoteRow | null; // null = harga belum pernah diambil
@@ -56,6 +58,7 @@ export interface StockFilters {
   indices: FilterOption[];
 }
 
+// Interface data buat nampilin data yang ada di company detail (code stock detail)
 export interface StockDetail {
   id: number;
   symbol: string;

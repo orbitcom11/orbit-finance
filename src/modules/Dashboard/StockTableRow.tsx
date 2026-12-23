@@ -1,5 +1,10 @@
+import { TriangleAlert } from "lucide-react";
+
 import type { StockRow } from "../../types";
-import { formatPrice, formatVolume } from "../../lib";
+import { 
+  formatPrice, 
+  formatVolume, 
+} from "../../lib";
 
 import { IndexBadges } from "./IndexBadges";
 import { PriceChange } from "./PriceChange";
@@ -8,6 +13,9 @@ import { VerifyMark } from "./VerifyMark";
 // Lencana indeks yang ditampilkan di tabel; sisanya diringkas menjadi "+N" (daftar lengkap ada di tooltip dan di halaman detail). 
 // Tanpa batas ini, saham seperti BBCA menampilkan 20+ lencana di satu baris.
 const MAX_INDEX_BADGES = 3;
+
+// Const buat menampilkan keterangan stocks yang statusnya suspend
+const SUSPENDED_NOTE = "Perdagangan saham ini sedang dihentikan sementara (suspended) oleh BEI.";
 
 interface StockTableRowProps {
   stock: StockRow;
@@ -26,7 +34,25 @@ export function StockTableRow({ stock: s, onSelect }: StockTableRowProps) {
         <VerifyMark stock={s} />
       </td>
       <td>
-        <div>{s.shortName ?? s.name}</div>
+        <div className="markets__name">
+          <span>{s.shortName ?? s.name}</span>
+          {/* Catatan khusus untuk saham yang sedang disuspensi (status === "suspended"). */}
+          {s.status === "suspended" && (
+            <span className="markets__note markets__note--suspended" title={SUSPENDED_NOTE}>
+              <TriangleAlert size={14} aria-hidden="true" />
+              Suspended
+            </span>
+          )}
+          {/* Catatan khusus untuk listboard saham. */}
+          {s.listingBoard && (
+            <span
+              className="markets__note markets__note--board"
+              title={`Papan pencatatan: ${s.listingBoard}`}
+            >
+              {s.listingBoard}
+            </span>
+          )}
+        </div>
         <div className="markets__sub">
           {[s.shortName ? s.name : null, ...s.aliases].filter(Boolean).join(" · ")}
         </div>

@@ -34,6 +34,7 @@ pub struct QuoteRow {
     pub day_low: Option<f64>,
 }
 
+// Struct buat nampilin data yang ada di list stock dashboard (tabel)
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StockRow {
@@ -49,6 +50,7 @@ pub struct StockRow {
     pub verified_at: Option<String>,
     pub sector: Option<String>,
     pub sub_sector: Option<String>,
+    pub listing_board: Option<String>,
     pub listing_date: Option<String>,
     pub indices: Vec<String>,
     pub quote: Option<QuoteRow>,
@@ -93,6 +95,7 @@ pub struct AddressInfo {
     pub country: Option<String>,
 }
 
+// Struct buat nampilin data yang ada di company detail (code stock detail)
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StockDetail {

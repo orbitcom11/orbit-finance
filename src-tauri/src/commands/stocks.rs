@@ -137,7 +137,7 @@ pub fn query_stocks(conn: &Connection, p: &ListStocksParams) -> rusqlite::Result
     let sql = format!(
         "SELECT a.id, a.symbol, a.name, a.short_name, a.aliases, a.isin,
                 a.exchange_code, a.currency, a.status, a.verified_at,
-                sp.sector_name, sp.sub_sector, sp.listing_date,
+                sp.sector_name, sp.sub_sector, sp.listing_board, sp.listing_date,
                 (SELECT group_concat(index_code, ',')
                    FROM asset_indices WHERE asset_id = a.id) AS indices,
                 {QUOTE_COLUMNS}
@@ -159,14 +159,14 @@ pub fn query_stocks(conn: &Connection, p: &ListStocksParams) -> rusqlite::Result
         let aliases_json: String = r.get(4)?;
         let aliases: Vec<String> = serde_json::from_str(&aliases_json).unwrap_or_default();
 
-        let indices_csv: Option<String> = r.get(13)?;
+        let indices_csv: Option<String> = r.get(14)?;
         let mut indices: Vec<String> = indices_csv
             .map(|s| s.split(',').map(String::from).collect())
             .unwrap_or_default();
         indices.sort();
 
         // Kolom 14..23 berasal dari LEFT JOIN: semuanya NULL jika belum ada kuotasi.
-        let quote = read_quote(r, 14)?;
+        let quote = read_quote(r, 15)?;
 
         Ok(StockRow {
             id: r.get(0)?,
@@ -181,7 +181,8 @@ pub fn query_stocks(conn: &Connection, p: &ListStocksParams) -> rusqlite::Result
             verified_at,
             sector: r.get(10)?,
             sub_sector: r.get(11)?,
-            listing_date: r.get(12)?,
+            listing_board: r.get(12)?,
+            listing_date: r.get(13)?,
             indices,
             quote,
         })
