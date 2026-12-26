@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "idx_corporate_actions.schema.json",
+  "title": "IDX Corporate Actions",
+  "description": "Aksi korporasi saham yang tercatat di Bursa Efek Indonesia: dividen tunai, stock split, reverse split, right issue, waran, saham bonus, tender offer, dan RUPS.",
+  "type": "object",
+  "required": ["schema_version", "actions"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 2 },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Jumlah record di `actions`. Dipakai sebagai pemeriksaan integritas."
+    },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/action" }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "action": {
+      "type": "object",
+      "required": ["code", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{1,10}$",
+          "description": "Kode saham; harus ada di idx_stocks.json."
+        },
+        "type": {
+          "enum": ["dividend", "stock_split", "reverse_split", "right_issue", "warrant", "bonus", "tender_offer", "rups"],
+          "description": "dividend = dividen tunai; stock_split = pemecahan saham (ratio_new > ratio_old); reverse_split = penggabungan saham (ratio_new < ratio_old); right_issue = HMETD; warrant = waran; bonus = saham bonus; tender_offer = penawaran tender; rups = rapat umum pemegang saham."
+        },
+
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Dividen: nilai per saham sesuai yang diumumkan saat itu (JANGAN disesuaikan untuk split yang terjadi sesudahnya)."
+        },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "Mata uang dividen; default IDR." },
+
+        "ratio_old": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Jumlah saham lama. Rasio ditulis `ratio_old : ratio_new`: split 1:5 = old 1, new 5; reverse split 2:1 = old 2, new 1; right issue 627:1000 = old 627, new 1000; bonus 6:1 = old 6, new 1."
+        },
+        "ratio_new": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Jumlah saham baru: hasil split, saham bonus, atau HMETD (lihat ratio_old)."
+        },
+        "factor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Pengali jumlah saham untuk penyesuaian harga: split = new/old (5, 0,5); right issue dan bonus = (old+new)/old (2,5949; 1,1667). Kosong = dihitung dari rasio."
+        },
+
+        "price": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "right_issue: harga tebus per saham baru; warrant: harga pelaksanaan; tender_offer: harga penawaran."
+        },
+
+        "target_shares": { "type": "integer", "minimum": 1, "description": "Tender offer: jumlah saham yang ditawarkan untuk dibeli." },
+        "target_percentage": { "type": "number", "exclusiveMinimum": 0, "maximum": 100, "description": "Tender offer: persentase dari saham beredar." },
+        "offer_start_date": { "$ref": "#/$defs/date", "description": "Tender offer: awal masa penawaran." },
+        "offer_end_date": { "$ref": "#/$defs/date", "description": "Tender offer: akhir masa penawaran. Tidak boleh sebelum offer_start_date." },
+
+        "meeting_date": { "$ref": "#/$defs/date", "description": "RUPS: tanggal pelaksanaan." },
+        "meeting_time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "description": "RUPS: jam pelaksanaan, format 24 jam HH:MM." },
+        "timezone": { "enum": ["WIB", "WITA", "WIT"], "description": "RUPS: zona waktu meeting_time; default WIB." },
+        "eligible_date": { "$ref": "#/$defs/date", "description": "RUPS: tanggal pencatatan pemegang saham yang berhak hadir dan memberi suara." },
+        "venue": { "type": "string", "minLength": 1, "description": "RUPS: alamat lengkap tempat pelaksanaan." },
+        "agenda_summary": { "type": "string", "minLength": 1, "description": "RUPS: ringkasan mata acara (opsional)." },
+
+        "cum_date": { "$ref": "#/$defs/date", "description": "Hari terakhir saham masih memberi hak (cum date). Harus sebelum ex_date." },
+        "ex_date": { "$ref": "#/$defs/date", "description": "Hari pertama saham diperdagangkan tanpa hak (ex date)." },
+        "recording_date": { "$ref": "#/$defs/date", "description": "Tanggal pencatatan pemegang saham (recording date). Tidak boleh sebelum ex_date." },
+        "payment_date": { "$ref": "#/$defs/date", "description": "Tanggal pembayaran atau distribusi (dividend, bonus, tender_offer). Tidak boleh sebelum recording_date." },
+        "trading_start_date": { "$ref": "#/$defs/date", "description": "right_issue dan warrant: awal perdagangan sertifikat HMETD atau waran." },
+        "trading_end_date": { "$ref": "#/$defs/date", "description": "right_issue dan warrant: akhir perdagangan. Tidak boleh sebelum trading_start_date." },
+        "exercise_start_date": { "$ref": "#/$defs/date", "description": "Warrant: awal waran bisa dikonversi atau ditebus." },
+        "exercise_end_date": { "$ref": "#/$defs/date", "description": "Warrant: batas akhir pelaksanaan. Tidak boleh sebelum exercise_start_date." },
+
+        "verified_at": { "$ref": "#/$defs/date", "description": "Tanggal terakhir record dicocokkan dengan sumber resmi. Kosong = belum diverifikasi." },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+              "retrieved_at": { "$ref": "#/$defs/date" }
+            }
+          }
+        },
+        "note": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "dividend" } }, "required": ["type"] },
+          "then": {
+            "required": ["amount", "ex_date"],
+            "propertyNames": { "enum": ["code", "type", "verified_at", "sources", "note",
+              "amount", "currency", "cum_date", "ex_date", "recording_date", "payment_date"] }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["stock_split", "reverse_split"] } }, "required": ["type"] },
+          "then": {
+            "required": ["ratio_old", "ratio_new", "ex_date"],
+            "propertyNames": { "enum": ["code", "type", "verified_at", "sources", "note",
+              "ratio_old", "ratio_new", "factor", "cum_date", "ex_date", "recording_date"] }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "bonus" } }, "required": ["type"] },
+          "then": {
+            "required": ["ratio_old", "ratio_new", "ex_date"],
+            "propertyNames": { "enum": ["code", "type", "verified_at", "sources", "note",
+              "ratio_old", "ratio_new", "factor", "cum_date", "ex_date", "recording_date", "payment_date"] }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "right_issue" } }, "required": ["type"] },
+          "then": {
+            "required": ["ratio_old", "ratio_new", "price", "ex_date"],
+            "propertyNames": { "enum": ["code", "type", "verified_at", "sources", "note",
+              "ratio_old", "ratio_new", "factor", "price", "cum_date", "ex_date", "recording_date",
+              "trading_start_date", "trading_end_date"] }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "warrant" } }, "required": ["type"] },
+          "then": {
+            "required": ["price"],
+            "anyOf": [{ "required": ["exercise_start_date"] }, { "required": ["trading_start_date"] }],
+            "propertyNames": { "enum": ["code", "type", "verified_at", "sources", "note",
+              "price", "trading_start_date", "trading_end_date", "exercise_start_date", "exercise_end_date"] }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "tender_offer" } }, "required": ["type"] },
+          "then": {
+            "required": ["price", "offer_start_date"],
+            "propertyNames": { "enum": ["code", "type", "verified_at", "sources", "note",
+              "price", "target_shares", "target_percentage", "offer_start_date", "offer_end_date", "payment_date"] }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "rups" } }, "required": ["type"] },
+          "then": {
+            "required": ["meeting_date"],
+            "propertyNames": { "enum": ["code", "type", "verified_at", "sources", "note",
+              "meeting_date", "meeting_time", "timezone", "eligible_date", "venue", "agenda_summary"] }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "../schemas/idx_corporate_actions.schema.json",
+  "schema_version": 2,
+  "total": 8,
+  "actions": [
+    {
+      "code": "BBCA",
+      "type": "dividend",
+      "amount": 35,
+      "currency": "IDR",
+      "cum_date": "2026-11-27",
+      "ex_date": "2026-11-30",
+      "recording_date": "2026-12-01",
+      "payment_date": "2026-12-16"
+    },
+    {
+      "code": "BBCA",
+      "type": "stock_split",
+      "ratio_old": 1,
+      "ratio_new": 5,
+      "factor": 5,
+      "cum_date": "2021-10-12",
+      "ex_date": "2021-10-13",
+      "recording_date": "2021-10-14"
+    },
+    {
+      "code": "NETV",
+      "type": "reverse_split",
+      "ratio_old": 2,
+      "ratio_new": 1,
+      "factor": 0.5,
+      "cum_date": "2024-10-21",
+      "ex_date": "2024-10-22",
+      "recording_date": "2024-10-23"
+    },
+    {
+      "code": "PACK",
+      "type": "right_issue",
+      "ratio_old": 627,
+      "ratio_new": 1000,
+      "factor": 2.5949,
+      "price": 150,
+      "cum_date": "2027-02-17",
+      "ex_date": "2027-02-18",
+      "recording_date": "2027-02-19",
+      "trading_start_date": "2027-02-23",
+      "trading_end_date": "2027-03-01"
+    },
+    {
+      "code": "PACK",
+      "type": "warrant",
+      "price": 350,
+      "trading_start_date": "2023-02-08",
+      "trading_end_date": "2025-02-04",
+      "exercise_start_date": "2023-08-08",
+      "exercise_end_date": "2025-02-07"
+    },
+    {
+      "code": "MEJA",
+      "type": "bonus",
+      "ratio_old": 6,
+      "ratio_new": 1,
+      "factor": 1.1667,
+      "cum_date": "2026-04-16",
+      "ex_date": "2026-04-17",
+      "recording_date": "2026-04-20",
+      "payment_date": "2026-05-08"
+    },
+    {
+      "code": "PACK",
+      "type": "tender_offer",
+      "price": 37,
+      "target_shares": 689952950,
+      "target_percentage": 44.9,
+      "offer_start_date": "2025-02-25",
+      "offer_end_date": "2025-03-26",
+      "payment_date": "2025-03-27"
+    },
+    {
+      "code": "PACK",
+      "type": "rups",
+      "meeting_date": "2026-12-16",
+      "meeting_time": "10:00",
+      "timezone": "WIB",
+      "eligible_date": "2026-11-03",
+      "venue": "Ruang Kulintang Ascott Sudirman Jakarta, Ciputra World 2, Jalan Prof. Dr. Satrio Kav. 11, RT 4 / RW 3, Kuningan, Karet Semanggi, Jakarta, Indonesia",
+      "agenda_summary": "1. Persetujuan atas perubahan usaha perseroan, persetujuan Laporan Studi Kelayakan dan persetujuan perubahan Pasal 3 Anggaran Dasar Perseroan 2. Pelaksanaan transaksii akuisisi saham PT. Bukit Makmur Istindo Nikeltama 3. Rencana pelaksanaan peningkatan modal dasar dan modal ditempatkan dan disetor Perseroan melalui penerbitan hak memesan efek terlebih dahulu (PMHMETD)"
+    }
+  ]
+}
