@@ -2,7 +2,6 @@
 //! Lokasi file: src-tauri/src/db/mod.rs
 use std::path::Path;
 use std::sync::Mutex;
-
 use rusqlite::Connection;
 
 /// State yang di-share ke semua Tauri command.
@@ -17,6 +16,7 @@ pub const MIGRATIONS: &[(i64, &str)] = &[
     (3, include_str!("../../migrations/003_emails_catalog.sql")),
     (4, include_str!("../../migrations/004_catalog_tags.sql")),
     (5, include_str!("../..//migrations/005_schema_v4_industry_underwriter_tag_meta.sql")),
+    (6, include_str!("../..//migrations/006_corporate_actions_v2.sql")),
 ];
 
 pub fn open(path: &Path) -> rusqlite::Result<Connection> {
