@@ -1,6 +1,7 @@
 pub mod stocks;
 pub mod market;
 pub mod catalog;
+pub mod actions;
 
 pub use stocks::{
     ListStocksParams,
